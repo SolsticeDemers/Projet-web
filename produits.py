@@ -1,5 +1,6 @@
 import os
 import logging
+from decimal import Decimal, InvalidOperation
 
 from forms import ArchiverProduitForm
 from forms import AjouterProduitForm
@@ -134,12 +135,23 @@ def miser_produit(id):
     erreur = ""
 
     with bd.creer_curseur() as curseur:
-        produit = bd.get_produit_by_id(curseur, id)
+
+        if request.method == "POST":
+            produit = bd.get_produit_pour_panier(
+                curseur,
+                id
+            )
+
+        else:
+            produit = bd.get_produit_by_id(
+                curseur,
+                id
+            )
 
         if produit is None:
             abort(404)
 
-        if produit["id_statut"] != 2:
+        if produit["id_statut"] != 2 or produit["archive"]:
             abort(400)
 
         vendeur = bd.get_vendeur(
@@ -147,7 +159,6 @@ def miser_produit(id):
             produit["id_vendeur"]
         )
 
-       
         if (
             produit["id_vendeur"]
             == session["id_utilisateur"]
@@ -159,23 +170,47 @@ def miser_produit(id):
 
         elif request.method == "POST":
 
-            mise = request.form.get(
-                "mise",
-                type=float
-            )
+            try:
+                mise = Decimal(
+                    request.form.get("mise", "").strip()
+                )
 
-            if mise is None:
+            except InvalidOperation:
+                mise = None
 
-                erreur = "Veuillez entrer une mise."
+            if mise is None or not mise.is_finite():
 
-            elif mise <= float(produit["prix"]):
+                erreur = "Veuillez entrer une mise valide."
+
+            elif mise <= Decimal(str(produit["prix"])):
 
                 erreur = (
                     "La mise doit être supérieure "
                     "au prix actuel."
                 )
 
+            elif mise > Decimal("99999999.99"):
+
+                erreur = "Le montant de la mise est trop élevé."
+
+            elif mise != mise.quantize(Decimal("0.01")):
+
+                erreur = (
+                    "La mise doit avoir au maximum "
+                    "deux décimales."
+                )
+
             else:
+
+                # Récupérer la meilleure mise avant
+                # d'enregistrer la nouvelle.
+
+                ancienne_mise = bd.get_mise_gagnante(
+                    curseur,
+                    id
+                )
+
+                # Enregistrer la nouvelle mise.
 
                 bd.ajouter_mise(
                     curseur,
@@ -184,11 +219,27 @@ def miser_produit(id):
                     mise
                 )
 
+                # Mettre à jour le prix du produit.
+
                 bd.modifier_prix_produit(
                     curseur,
                     id,
                     mise
                 )
+
+                # Prévenir l'ancien meilleur enchérisseur
+                # si sa mise a été dépassée.
+
+                if ancienne_mise is not None:
+
+                    if ancienne_mise["id_utilisateur"] != session["id_utilisateur"]:
+
+                        bd.create_notif_surenchere(
+                            curseur,
+                            ancienne_mise["id_utilisateur"],
+                            id,
+                            mise
+                        )
 
                 return redirect(
                     url_for(
@@ -483,7 +534,9 @@ def transactions():
         tri=tri
     )
 
+
 def afficher_images(produits):
+
     for produit in produits:
         nom_image = f"produit_{produit['id_produit']}.png"
 
@@ -502,5 +555,3 @@ def afficher_images(produits):
                 "static",
                 filename="images/default.png"
             )
-
-

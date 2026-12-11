@@ -178,16 +178,17 @@ def index():
                 + nom_image
             )
 
-
-    return render_template(
-        "index.jinja",
-        titre="Accueil",
-        nouveaux_produits=nouveaux_produits,
-        encheres_futures=encheres_futures,
-        vendeurs=vendeurs,
-        produit_du_jour=produit_du_jour,
-        produits_aleatoires=produits_aleatoires,
-        nav_transparente=True
+    response = make_response(
+        render_template(
+            "index.jinja",
+            titre="Accueil",
+            nouveaux_produits=nouveaux_produits,
+            encheres_futures=encheres_futures,
+            vendeurs=vendeurs,
+            produit_du_jour=produit_du_jour,
+            produits_aleatoires=produits_aleatoires,
+            nav_transparente=True
+        )
     )
 
     response.set_cookie('mode_echange', 'False')
@@ -197,7 +198,7 @@ def index():
 
 @app.route("/produits/recherche")
 def recherche_produits():
-    """Permet de rechercher et trier les produits"""
+    """Permet de rechercher, filtrer et trier les produits"""
 
     mot_cle = request.args.get(
         "mot_cle",
@@ -219,11 +220,20 @@ def recherche_produits():
         "nom_ASC"
     )
 
+    statut = request.args.get(
+        "statut",
+        0,
+        type=int
+    )
+
     page = request.args.get(
         "page",
         1,
         type=int
     )
+
+    if statut not in (0, 1, 2, 3):
+        statut = 0
 
     if page is None or page < 1:
         page = 1
@@ -276,7 +286,8 @@ def recherche_produits():
                 limite,
                 offset,
                 trier_par,
-                ordre
+                ordre,
+                statut
             )
 
         else:
@@ -289,7 +300,8 @@ def recherche_produits():
                 limite,
                 offset,
                 trier_par,
-                ordre
+                ordre,
+                statut
             )
 
     if produits is None:
@@ -325,6 +337,7 @@ def recherche_produits():
         prix_min=prix_min_affichage,
         prix_max=prix_max_affichage,
         tri=tri,
+        statut=statut,
         page=page,
         limite=limite
     )
@@ -333,14 +346,22 @@ def recherche_produits():
 @app.context_processor
 def compter_nb_articles():
     """Ajoute le nombre d'articles du panier à tous les gabarits"""
+
     nb_articles = 0
 
     if "id_utilisateur" in session:
-        with bd.creer_curseur() as curseur:
-            nb_articles = bd.get_nb_articles_panier(
-                curseur, session["id_utilisateur"])
 
-    return {"nb_articles": nb_articles, "form_panier": PanierForm()}
+        with bd.creer_curseur() as curseur:
+
+            nb_articles = bd.get_nb_articles_panier(
+                curseur,
+                session["id_utilisateur"]
+            )
+
+    return {
+        "nb_articles": nb_articles,
+        "form_panier": PanierForm()
+    }
 
 
 @app.errorhandler(400)
