@@ -81,7 +81,9 @@ def authentification():
     if est_valide:
         with bd.creer_curseur() as curseur:
             utilisateur = bd.get_utilisateur(
-                curseur, nom, hacher_mdp(mdp)
+                curseur,
+                nom,
+                hacher_mdp(mdp)
             )
 
         if utilisateur is None:
@@ -274,7 +276,11 @@ def profil():
     id_utilisateur = session["id_utilisateur"]
 
     with bd.creer_curseur() as curseur:
-        utilisateur = bd.get_vendeur(curseur, id_utilisateur)
+
+        utilisateur = bd.get_vendeur(
+            curseur,
+            id_utilisateur
+        )
 
         if utilisateur is None:
             abort(404)
@@ -292,6 +298,7 @@ def profil():
         }
 
         for produit in produits:
+
             produit["code_statut"] = codes_statut.get(
                 produit["nom_statut"],
                 ""
@@ -323,7 +330,8 @@ def profil():
 
         if os.path.exists(chemin_image_vendeur):
             image_vendeur = (
-                current_app.config["ROUTE_IMAGES"] + nom_image_vendeur
+                current_app.config["ROUTE_IMAGES"]
+                + nom_image_vendeur
             )
 
         else:
@@ -331,8 +339,6 @@ def profil():
                 "static",
                 filename="images/default_user.png"
             )
-
-       
 
         return render_template(
             'profil.jinja',
@@ -362,7 +368,9 @@ def modifier_profil():
     )
 
     if os.path.exists(chemin_image):
-        image_vendeur = current_app.config["ROUTE_IMAGES"] + nom_image
+        image_vendeur = (
+            current_app.config["ROUTE_IMAGES"] + nom_image
+        )
 
     else:
         image_vendeur = url_for(
@@ -371,12 +379,17 @@ def modifier_profil():
         )
 
     with bd.creer_curseur() as curseur:
-        utilisateur = bd.get_vendeur(curseur, id_utilisateur)
+
+        utilisateur = bd.get_vendeur(
+            curseur,
+            id_utilisateur
+        )
 
         if utilisateur is None:
             abort(404)
 
         if request.method == "GET":
+
             form.nom.data = utilisateur["nom"]
             form.courriel.data = utilisateur["courriel"]
 
@@ -390,59 +403,75 @@ def modifier_profil():
             )
 
             if compte_nom and compte_nom["id_utilisateur"] != id_utilisateur:
+
                 form.nom.errors.append(
                     "Ce nom est déjà utilisé."
                 )
+
                 erreur = True
 
             if not regex_courriel.fullmatch(form.courriel.data):
+
                 form.courriel.errors.append(
                     "Veuillez entrer un courriel valide."
                 )
+
                 erreur = True
 
             else:
+
                 compte_courriel = bd.get_courriel_unique(
                     curseur,
                     form.courriel.data
                 )
 
                 if compte_courriel and compte_courriel["id_utilisateur"] != id_utilisateur:
+
                     form.courriel.errors.append(
                         "Ce courriel est déjà utilisé."
                     )
+
                     erreur = True
 
             mdp_actuel = form.mdp_actuel.data or ""
             nouveau_mdp = form.mdp1.data or ""
             confirmation_mdp = form.mdp2.data or ""
 
-            # Si les trois champs sont vides, le mot de passe ne change pas.
+            # Si les trois champs sont vides,
+            # le mot de passe ne change pas.
 
             if mdp_actuel or nouveau_mdp or confirmation_mdp:
 
                 if not mdp_actuel:
+
                     form.mdp_actuel.errors.append(
                         "Veuillez entrer votre mot de passe actuel."
                     )
+
                     erreur = True
 
                 elif hacher_mdp(mdp_actuel) != utilisateur["mot_de_passe"]:
+
                     form.mdp_actuel.errors.append(
                         "Le mot de passe actuel est incorrect."
                     )
+
                     erreur = True
 
                 if not nouveau_mdp:
+
                     form.mdp1.errors.append(
                         "Veuillez entrer un nouveau mot de passe."
                     )
+
                     erreur = True
 
                 if nouveau_mdp != confirmation_mdp:
+
                     form.mdp2.errors.append(
                         "Les nouveaux mots de passe ne correspondent pas."
                     )
+
                     erreur = True
 
             if not erreur:
@@ -455,6 +484,7 @@ def modifier_profil():
                 )
 
                 if nouveau_mdp:
+
                     bd.modifier_mot_de_passe(
                         curseur,
                         id_utilisateur,
@@ -479,59 +509,67 @@ def modifier_profil():
 
 
 def echange(notif, notifications, id_status, id_notif):
+    """Prépare une notification d'échange"""
 
-    if session['id_utilisateur'] == notif['id_utilisateur']:
+    if notif is None:
+        return notifications
 
-        with bd.creer_curseur() as curseur:
-            proprio = bd.get_utilisateur_name(
+    with bd.creer_curseur() as curseur:
+
+        if session['id_utilisateur'] == notif['id_utilisateur']:
+
+            utilisateur_proprio = bd.get_utilisateur_name(
                 curseur,
                 notif['proprio']
             )
 
-            proprio = proprio['nom']
+            if utilisateur_proprio is None:
+                return notifications
+
+            proprio = utilisateur_proprio['nom']
             offrant = session['nom']
 
-    else:
+        else:
 
-        with bd.creer_curseur() as curseur:
-            offrant = bd.get_utilisateur_name(
+            utilisateur_offrant = bd.get_utilisateur_name(
                 curseur,
                 notif['id_utilisateur']
             )
 
-            offrant = offrant['nom']
+            if utilisateur_offrant is None:
+                return notifications
+
+            offrant = utilisateur_offrant['nom']
             proprio = session['nom']
 
-    with bd.creer_curseur() as curseur:
         produit = bd.get_produit_by_id(
             curseur,
             notif['produit']
         )
 
-    with bd.creer_curseur() as curseur:
         status = bd.get_statut_by_Id(
             curseur,
             id_status
         )
 
-    status = status['nom_statut']
-
-    with bd.creer_curseur() as curseur:
         produit_offert = bd.get_produit_by_id(
             curseur,
             notif['produit_offert']
         )
+
+        if produit is None or produit_offert is None or status is None:
+            return notifications
 
         une_notification = {
             "id_proposition": notif['id_echange'],
             "id_notif": id_notif,
             "proprio": proprio,
             "offrant": offrant,
-            "echange_nom": produit[0]['nom'],
-            "id_produit": produit[0]['id_produit'],
-            "offert_nom": produit_offert[0]['nom'],
-            "id_produit_offert": produit_offert[0]['id_produit'],
-            "status": status,
+            "echange_nom": produit['nom'],
+            "id_produit": produit['id_produit'],
+            "offert_nom": produit_offert['nom'],
+            "id_produit_offert": produit_offert['id_produit'],
+            "status": status['nom_statut'],
             "approuve": notif['approuver']
         }
 
@@ -539,8 +577,9 @@ def echange(notif, notifications, id_status, id_notif):
 
     return notifications
 
+
 def enchere(notif, notifications, id_notif):
-    """Prépare une notification d'enchère"""
+    """Prépare une notification d'enchère ou de surenchère"""
 
     with bd.creer_curseur() as curseur:
 
@@ -550,10 +589,32 @@ def enchere(notif, notifications, id_notif):
         )
 
         if produit is None:
+
             current_app.logger.warning(
                 f"Notification {id_notif} sans enchère associée."
             )
+
             return notifications
+
+        # Notification lorsque la mise d'un utilisateur
+        # a été dépassée par un autre utilisateur.
+
+        if produit.get("montant_surenchere") is not None:
+
+            une_notification = {
+                "id_notif": id_notif,
+                "type_notif": "surenchere",
+                "nom_produit": produit["nom"],
+                "id_produit": produit["id_produit"],
+                "prix": produit["montant_surenchere"],
+                "nom_gagnant": None
+            }
+
+            notifications.append(une_notification)
+
+            return notifications
+
+        # Notification classique de fin d'enchère.
 
         mise_gagnante = bd.get_mise_gagnante(
             curseur,
@@ -576,9 +637,11 @@ def enchere(notif, notifications, id_notif):
             montant_gagnant = mise_gagnante["montant"]
 
     if notif["id_destinataire"] == produit["id_vendeur"]:
+
         type_notif = "proprietaire"
 
     else:
+
         type_notif = "gagnant"
 
     une_notification = {
@@ -669,6 +732,12 @@ def notification():
 @bp_compte.route('/accepter_echange/<int:id_proposition>/<string:approuve>')
 def accepter_echange(id_proposition, approuve):
 
+    if "id_utilisateur" not in session:
+        abort(401)
+
+    if approuve not in ("oui", "non"):
+        abort(400)
+
     if approuve == "oui":
         reponse = 1
 
@@ -677,24 +746,26 @@ def accepter_echange(id_proposition, approuve):
 
     with bd.creer_curseur() as curseur:
 
-        bd.update_offer(
-            curseur,
-            id_proposition,
-            reponse
-        )
-
-        id_notification = bd.create_notif_offrant(
+        proposition = bd.get_echange_by_id(
             curseur,
             id_proposition
         )
 
-        bd.create_notif_echange(
-            curseur,
-            id_proposition,
-            id_notification
-        )
+        if proposition is None:
+            abort(404)
 
-    return redirect("/compte/notification", code=303)
+        if proposition["proprio"] != session["id_utilisateur"]:
+            abort(403)
+
+        if proposition["approuver"] is not None:
+            return redirect("/compte/notification", code=303)
+
+    # Utilise la nouvelle route d'échange du blueprint notification
+    # afin de conserver la logique de transfert des produits.
+
+    return redirect(
+        f"/notification/accepter_echange/{id_proposition}/{approuve}"
+    )
 
 
 @bp_compte.route("/profil/<int:id_utilisateur>")
@@ -738,11 +809,14 @@ def profil_public(id_utilisateur):
         )
 
         if os.path.exists(chemin_image):
+
             produit["src"] = (
-                current_app.config["ROUTE_IMAGES"] + nom_image
+                current_app.config["ROUTE_IMAGES"]
+                + nom_image
             )
 
         else:
+
             produit["src"] = url_for(
                 "static",
                 filename="images/default.png"
@@ -756,11 +830,14 @@ def profil_public(id_utilisateur):
     )
 
     if os.path.exists(chemin_image_vendeur):
+
         image_vendeur = (
-            current_app.config["ROUTE_IMAGES"] + nom_image_vendeur
+            current_app.config["ROUTE_IMAGES"]
+            + nom_image_vendeur
         )
 
     else:
+
         image_vendeur = url_for(
             "static",
             filename="images/default_user.png"
@@ -771,4 +848,44 @@ def profil_public(id_utilisateur):
         utilisateur=utilisateur,
         produits=produits,
         image_vendeur=image_vendeur
+    )
+
+
+@bp_compte.route("/utilisateurs")
+def utilisateurs():
+    """Affiche la liste de tous les utilisateurs"""
+
+    with bd.creer_curseur() as curseur:
+
+        vendeurs = bd.get_utilisateurs(curseur)
+
+    for vendeur in vendeurs:
+
+        nom_image = (
+            f"vendeur_{vendeur['id_utilisateur']}.png"
+        )
+
+        chemin_image = os.path.join(
+            current_app.config["CHEMIN_IMAGES"],
+            nom_image
+        )
+
+        if os.path.exists(chemin_image):
+
+            vendeur["src"] = (
+                current_app.config["ROUTE_IMAGES"]
+                + nom_image
+            )
+
+        else:
+
+            vendeur["src"] = url_for(
+                "static",
+                filename="images/default_user.png"
+            )
+
+    return render_template(
+        "utilisateurs.jinja",
+        titre="Tous les utilisateurs",
+        vendeurs=vendeurs
     )

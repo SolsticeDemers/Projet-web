@@ -113,15 +113,23 @@
 
                             <div class="actions-notification">
 
-                    <a class="btn-accepter" href="/notification/accepter_echange/{{ notif.id_proposition }}/oui"
-                        id="echange_accepter" value="oui">
-                        Accepter
-                    </a>
+                                <a
+                                    class="btn-accepter"
+                                    href="/notification/accepter_echange/{{ notif.id_proposition }}/oui"
+                                    id="echange_accepter"
+                                    value="oui"
+                                >
+                                    Accepter
+                                </a>
 
-                    <a class="btn-refuser" href="/notification/accepter_echange/{{ notif.id_proposition }}/non"
-                        id="echange_refuser" value="non">
-                        Refuser
-                    </a>
+                                <a
+                                    class="btn-refuser"
+                                    href="/notification/accepter_echange/{{ notif.id_proposition }}/non"
+                                    id="echange_refuser"
+                                    value="non"
+                                >
+                                    Refuser
+                                </a>
 
                             </div>
 
@@ -205,6 +213,32 @@
                                 Votre mise gagnante est de
                                 <strong>{{ notif.prix }} $</strong>.
                             </p>
+
+                        {% elif notif.type_notif == "surenchere" %}
+
+                            <p>
+                                Votre mise sur le produit
+                                <a href="/produits/{{ notif.id_produit }}">
+                                    {{ notif.nom_produit }}
+                                </a>
+                                a été dépassée par un autre utilisateur.
+                            </p>
+
+                            <p>
+                                Nouvelle mise :
+                                <strong>{{ notif.prix }} $</strong>
+                            </p>
+
+                            <div class="actions mt-3">
+
+                                <a
+                                    href="{{ url_for('produits.details_produit', id=notif.id_produit) }}"
+                                    class="button btn-vintage"
+                                >
+                                    Miser à nouveau
+                                </a>
+
+                            </div>
 
                         {% endif %}
 

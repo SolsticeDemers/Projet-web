@@ -23,6 +23,7 @@ SET time_zone = "+00:00";
 --
 
 -- Suppression des tables dependantes avant les tables parentes.
+
 DROP TABLE IF EXISTS `notification_achat`;
 DROP TABLE IF EXISTS `notification_echange`;
 DROP TABLE IF EXISTS `notification_enchere`;
@@ -212,8 +213,6 @@ CREATE TABLE IF NOT EXISTS `notification_echange` (
 --
 
 INSERT INTO `notification_echange` (`id_notification`, `id_echange`) VALUES
-(2, 2),
-(3, 3),
 (4, 3),
 (5, 2),
 (8, 4),
@@ -230,6 +229,7 @@ INSERT INTO `notification_echange` (`id_notification`, `id_echange`) VALUES
 CREATE TABLE IF NOT EXISTS `notification_enchere` (
   `id_notification` int NOT NULL,
   `id_produit` int NOT NULL,
+  `montant_surenchere` decimal(10,2) DEFAULT NULL,
   KEY `CLE_ETRANGERE_NOTIFICATION` (`id_notification`),
   KEY `CLE_ETRANGERE_PRODUIT` (`id_produit`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
@@ -238,11 +238,11 @@ CREATE TABLE IF NOT EXISTS `notification_enchere` (
 -- Déchargement des données de la table `notification_enchere`
 --
 
-INSERT INTO `notification_enchere` (`id_notification`, `id_produit`) VALUES
-(1, 21),
-(12, 51),
-(13, 51),
-(15, 88);
+INSERT INTO `notification_enchere` (`id_notification`, `id_produit`, `montant_surenchere`) VALUES
+(1, 21, NULL),
+(12, 51, NULL),
+(13, 51, NULL),
+(15, 88, NULL);
 
 -- --------------------------------------------------------
 
@@ -272,7 +272,7 @@ CREATE TABLE IF NOT EXISTS `produit` (
 INSERT INTO `produit` (`id_produit`, `nom`, `description`, `prix`, `id_vendeur`, `id_statut`, `date`, `date_fin`, `archive`) VALUES
 (1, 'Belles Ongles amande renforcés', 'Faux ongles courts en forme d\'amande plus épais à l\'avant pour éviter les fissures et plus fins à l\'arrière', 34.50, 1, 4, '2026-06-12', '0000-00-00', 0),
 (2, 'Portrait à l\'huile Femme au chapeau rouge', 'Portrait original peint à l\'huile représentant une femme avec un chapeau rouge', 850.00, 2, 4, '2026-04-18', '2026-11-28', 0),
-(3, 'Fauteuil Art déco années 1930', 'Fauteuil ancien avec structure en bois et tissu restauré', 1150.00, 3, 4, '2026-09-18', '0000-00-00', 0),
+(3, 'Fauteuil Art déco années 1930', 'Fauteuil ancien avec structure en bois et tissu capitonné', 1150.00, 3, 4, '2026-09-18', '0000-00-00', 0),
 (4, 'Le Petit Prince édition 1946', 'Ancienne édition française du Petit Prince publiée en 1946', 1350.00, 4, 4, '2026-03-02', '0000-00-00', 0),
 (5, 'Sculpture femme en bronze', 'Sculpture ancienne en bronze représentant une femme debout', 1850.00, 5, 4, '2026-05-08', '0000-00-00', 0),
 (6, 'Game Boy édition Pokémon jaune', 'Console Game Boy Pokémon jaune encore fonctionnelle', 650.00, 6, 1, '2026-09-21', '0000-00-00', 0),
@@ -296,7 +296,7 @@ INSERT INTO `produit` (`id_produit`, `nom`, `description`, `prix`, `id_vendeur`,
 (24, 'Atlas mondial relié en cuir 1904', 'Ancien atlas mondial avec cartes en couleur et reliure en cuir', 1750.00, 4, 1, '2026-09-15', '0000-00-00', 0),
 (25, 'Cadillac DeVille 1994 rose', 'Cadillac DeVille de 1994 avec peinture rose et intérieur restauré', 18900.00, 1, 4, '2026-09-22', '0000-00-00', 0),
 (26, 'Bague en Pierre Précieuse Rouge ancien, datant de l\'époque médiévale ', 'C\'est une bague hors de prix, portant par des grands seigneurs. Cette bague a été conservée dans des grands musées et aujourd\'hui elle est mise en vente pour pouvoir embéllir le doigt de son(sa) futur(e) propriétaire. ', 4000.00, 5, 4, '2026-10-30', '2026-10-31', 0),
-(28, 'Collection de Papillon figé dans de la cire d\'abeille', 'Une super belle Collection de Lépidoptères remplis de couleur. Parfait sur le mur de votre Pièce. Les insectes dessus n\'ont pas de cicatrises et ont été bien  conservés. ', 300.00, 4, 4, '2026-10-15', '2026-10-28', 0),
+(28, 'Collection de Papillon figé dans de la cire d\'abeille', 'Une super belle Collection de Lépidoptères remplis de couleur. Parfait sur le mur de votre Pièce. Les insectes dessus n\'ont pas de cicatrises et ont été bien conservés. ', 300.00, 4, 4, '2026-10-15', '2026-10-28', 0),
 (30, 'Kit de maquillage de Chine antique', 'Ancien coffret de maquillage inspiré de la Chine impériale', 625.00, 1, 2, '2026-11-15', '2027-02-11', 0),
 (31, 'Sac à main serti de diamants', 'Sac luxueux décoré de petits diamants et de cuir noir', 5555.00, 5, 2, '2026-12-15', '2027-02-28', 0),
 (32, 'Montre suisse vintage en or', 'Montre mécanique ancienne avec boîtier plaqué or', 1450.00, 2, 2, '2025-09-26', '2027-03-17', 0),
@@ -413,6 +413,8 @@ INSERT INTO `utilisateur` (`id_utilisateur`, `nom`, `courriel`, `mot_de_passe`) 
 (7, 'Lutin', 'LT@market.com', '071d743e4b291bc4cd1a4867fe5281c9455c02a9140d8e42e48ebb538c27528e0dfa5bef91207a02ba58876ea28827c3282467d1f737003e507e6ea34461336f'),
 (9, 'hhh', 'LsT@market.com', '071d743e4b291bc4cd1a4867fe5281c9455c02a9140d8e42e48ebb538c27528e0dfa5bef91207a02ba58876ea28827c3282467d1f737003e507e6ea34461336f');
 
+-- --------------------------------------------------------
+
 --
 -- Contraintes pour les tables déchargées
 --
@@ -420,6 +422,7 @@ INSERT INTO `utilisateur` (`id_utilisateur`, `nom`, `courriel`, `mot_de_passe`) 
 --
 -- Contraintes pour la table `achat`
 --
+
 ALTER TABLE `achat`
   ADD CONSTRAINT `achat_ibfk_1` FOREIGN KEY (`id_produit`) REFERENCES `produit` (`id_produit`),
   ADD CONSTRAINT `achat_ibfk_2` FOREIGN KEY (`id_acheteur`) REFERENCES `utilisateur` (`id_utilisateur`);
@@ -427,6 +430,7 @@ ALTER TABLE `achat`
 --
 -- Contraintes pour la table `echange`
 --
+
 ALTER TABLE `echange`
   ADD CONSTRAINT `echange_ibfk_1` FOREIGN KEY (`proprio`) REFERENCES `utilisateur` (`id_utilisateur`),
   ADD CONSTRAINT `echange_ibfk_2` FOREIGN KEY (`id_utilisateur`) REFERENCES `utilisateur` (`id_utilisateur`) ON DELETE CASCADE,
@@ -436,6 +440,7 @@ ALTER TABLE `echange`
 --
 -- Contraintes pour la table `mise`
 --
+
 ALTER TABLE `mise`
   ADD CONSTRAINT `mise_ibfk_1` FOREIGN KEY (`id_produit`) REFERENCES `produit` (`id_produit`),
   ADD CONSTRAINT `mise_ibfk_2` FOREIGN KEY (`id_utilisateur`) REFERENCES `utilisateur` (`id_utilisateur`);
@@ -443,12 +448,14 @@ ALTER TABLE `mise`
 --
 -- Contraintes pour la table `notification`
 --
+
 ALTER TABLE `notification`
   ADD CONSTRAINT `notification_ibfk_1` FOREIGN KEY (`id_statut`) REFERENCES `statut_produit` (`id_statut`) ON DELETE CASCADE;
 
 --
 -- Contraintes pour la table `notification_achat`
 --
+
 ALTER TABLE `notification_achat`
   ADD CONSTRAINT `notification_achat_ibfk_1` FOREIGN KEY (`id_notification`) REFERENCES `notification` (`id_notification`),
   ADD CONSTRAINT `notification_achat_ibfk_2` FOREIGN KEY (`id_achat`) REFERENCES `achat` (`id_achat`);
@@ -456,6 +463,7 @@ ALTER TABLE `notification_achat`
 --
 -- Contraintes pour la table `notification_echange`
 --
+
 ALTER TABLE `notification_echange`
   ADD CONSTRAINT `notification_echange_ibfk_1` FOREIGN KEY (`id_notification`) REFERENCES `notification` (`id_notification`) ON DELETE CASCADE,
   ADD CONSTRAINT `notification_echange_ibfk_2` FOREIGN KEY (`id_echange`) REFERENCES `echange` (`id_echange`) ON DELETE CASCADE;
@@ -463,6 +471,7 @@ ALTER TABLE `notification_echange`
 --
 -- Contraintes pour la table `notification_enchere`
 --
+
 ALTER TABLE `notification_enchere`
   ADD CONSTRAINT `notification_enchere_ibfk_1` FOREIGN KEY (`id_notification`) REFERENCES `notification` (`id_notification`) ON DELETE CASCADE,
   ADD CONSTRAINT `notification_enchere_ibfk_2` FOREIGN KEY (`id_produit`) REFERENCES `produit` (`id_produit`) ON DELETE CASCADE;
@@ -470,9 +479,11 @@ ALTER TABLE `notification_enchere`
 --
 -- Contraintes pour la table `produit`
 --
+
 ALTER TABLE `produit`
   ADD CONSTRAINT `produit_ibfk_1` FOREIGN KEY (`id_vendeur`) REFERENCES `utilisateur` (`id_utilisateur`),
   ADD CONSTRAINT `produit_ibfk_2` FOREIGN KEY (`id_statut`) REFERENCES `statut_produit` (`id_statut`);
+
 COMMIT;
 
 /*!40101 SET CHARACTER_SET_CLIENT=@OLD_CHARACTER_SET_CLIENT */;
