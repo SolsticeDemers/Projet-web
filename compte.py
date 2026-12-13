@@ -629,3 +629,261 @@ def utilisateurs():
         titre="Tous les utilisateurs",
         vendeurs=vendeurs
     )
+
+def echange(notif, notifications, id_status, id_notif):
+    """Prépare une notification d'échange"""
+
+    if notif is None:
+        return notifications
+
+    with bd.creer_curseur() as curseur:
+
+        if session['id_utilisateur'] == notif['id_utilisateur']:
+
+            utilisateur_proprio = bd.get_utilisateur_name(
+                curseur,
+                notif['proprio']
+            )
+
+            if utilisateur_proprio is None:
+                return notifications
+
+            proprio = utilisateur_proprio['nom']
+            offrant = session['nom']
+
+        else:
+
+            utilisateur_offrant = bd.get_utilisateur_name(
+                curseur,
+                notif['id_utilisateur']
+            )
+
+            if utilisateur_offrant is None:
+                return notifications
+
+            offrant = utilisateur_offrant['nom']
+            proprio = session['nom']
+
+        produit = bd.get_produit_by_id(
+            curseur,
+            notif['produit']
+        )
+
+        status = bd.get_statut_by_Id(
+            curseur,
+            id_status
+        )
+
+        produit_offert = bd.get_produit_by_id(
+            curseur,
+            notif['produit_offert']
+        )
+
+        if produit is None or produit_offert is None or status is None:
+            return notifications
+
+        une_notification = {
+            "id_proposition": notif['id_echange'],
+            "id_notif": id_notif,
+            "proprio": proprio,
+            "offrant": offrant,
+            "echange_nom": produit['nom'],
+            "id_produit": produit['id_produit'],
+            "offert_nom": produit_offert['nom'],
+            "id_produit_offert": produit_offert['id_produit'],
+            "status": status['nom_statut'],
+            "approuve": notif['approuver']
+        }
+
+    notifications.append(une_notification)
+
+    return notifications
+
+
+def enchere(notif, notifications, id_notif):
+    """Prépare une notification d'enchère ou de surenchère"""
+
+    with bd.creer_curseur() as curseur:
+
+        produit = bd.get_notif_enchere(
+            curseur,
+            id_notif
+        )
+
+        if produit is None:
+
+            current_app.logger.warning(
+                f"Notification {id_notif} sans enchère associée."
+            )
+
+            return notifications
+
+        # Notification lorsque la mise d'un utilisateur
+        # a été dépassée par un autre utilisateur.
+
+        if produit.get("montant_surenchere") is not None:
+
+            une_notification = {
+                "id_notif": id_notif,
+                "type_notif": "surenchere",
+                "nom_produit": produit["nom"],
+                "id_produit": produit["id_produit"],
+                "prix": produit["montant_surenchere"],
+                "nom_gagnant": None
+            }
+
+            notifications.append(une_notification)
+
+            return notifications
+
+
+        mise_gagnante = bd.get_mise_gagnante(
+            curseur,
+            produit["id_produit"]
+        )
+
+        nom_gagnant = None
+        montant_gagnant = None
+
+        if mise_gagnante is not None:
+
+            gagnant = bd.get_utilisateur_name(
+                curseur,
+                mise_gagnante["id_utilisateur"]
+            )
+
+            if gagnant is not None:
+                nom_gagnant = gagnant["nom"]
+
+            montant_gagnant = mise_gagnante["montant"]
+
+    if notif["id_destinataire"] == produit["id_vendeur"]:
+
+        type_notif = "proprietaire"
+
+    else:
+
+        type_notif = "gagnant"
+
+    une_notification = {
+        "id_notif": id_notif,
+        "type_notif": type_notif,
+        "nom_produit": produit["nom"],
+        "id_produit": produit["id_produit"],
+        "prix": montant_gagnant,
+        "nom_gagnant": nom_gagnant
+    }
+
+    notifications.append(une_notification)
+
+    return notifications
+
+@bp_compte.route('/notification')
+def notification():
+    """Affiche les notifications de l'utilisateur"""
+
+    if "id_utilisateur" not in session:
+        abort(401)
+
+    notifications_enchere = []
+    notifications_echange = []
+
+    with bd.creer_curseur() as curseur:
+
+        notifications = bd.get_notification(
+            curseur,
+            session['id_utilisateur']
+        )
+
+        notifications_non_lues = [
+            notif['id_notification']
+            for notif in notifications
+            if notif['notif_vue'] == 0
+        ]
+
+        notifications_achat = bd.get_notifications_achat(
+            curseur,
+            session['id_utilisateur']
+        )
+
+    for notif in notifications:
+
+        with bd.creer_curseur() as curseur:
+
+            bd.update_notification(
+                curseur,
+                notif['id_notification'],
+                1
+            )
+
+        if notif['id_statut'] == 3:
+
+            with bd.creer_curseur() as curseur:
+
+                notif_echange = bd.get_notif_echange(
+                    curseur,
+                    notif['id_notification']
+                )
+
+            notifications_echange = echange(
+                notif_echange,
+                notifications_echange,
+                notif['id_statut'],
+                notif['id_notification']
+            )
+
+        elif notif['id_statut'] == 2:
+
+            notifications_enchere = enchere(
+                notif,
+                notifications_enchere,
+                notif['id_notification']
+            )
+
+    return render_template(
+        "notification.jinja",
+        notifications_echange=notifications_echange,
+        notifications_achat=notifications_achat,
+        notifications_enchere=notifications_enchere,
+        notifications_non_lues=notifications_non_lues
+    )
+
+
+@bp_compte.route('/accepter_echange/<int:id_proposition>/<string:approuve>')
+def accepter_echange(id_proposition, approuve):
+
+    if "id_utilisateur" not in session:
+        abort(401)
+
+    if approuve not in ("oui", "non"):
+        abort(400)
+
+    if approuve == "oui":
+        reponse = 1
+
+    else:
+        reponse = 0
+
+    with bd.creer_curseur() as curseur:
+
+        proposition = bd.get_echange_by_id(
+            curseur,
+            id_proposition
+        )
+
+        if proposition is None:
+            abort(404)
+
+        if proposition["proprio"] != session["id_utilisateur"]:
+            abort(403)
+
+        if proposition["approuver"] is not None:
+            return redirect("/compte/notification", code=303)
+
+    # Utilise la nouvelle route d'échange du blueprint notification
+    # afin de conserver la logique de transfert des produits.
+
+    return redirect(
+        f"/notification/accepter_echange/{id_proposition}/{approuve}"
+    )
+

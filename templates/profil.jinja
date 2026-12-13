@@ -145,7 +145,7 @@
                 </div>
 
         </div>
-        {% elif  request.cookies.get('mode_echange') == 'False' %}
+        {% if  request.cookies.get('mode_echange') == 'False' %}
         <div class="carte-produit carte-mon-produit">
 
             <div class="image-produit">
