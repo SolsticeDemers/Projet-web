@@ -443,7 +443,7 @@ def get_enchere_future(curseur):
     return curseur.fetchall()
 
 
-def ajouter_produit(curseur, id_vendeur, nom, description, prix, id_statut):
+def ajouter_produit(curseur, id_vendeur, nom, description, prix, id_statut, date_fin=None):
     """Ajouter un produit dans la bd"""
 
     curseur.execute("""
@@ -453,7 +453,8 @@ def ajouter_produit(curseur, id_vendeur, nom, description, prix, id_statut):
             description,
             prix,
             id_statut,
-            date
+            date,
+            date_fin
         )
         VALUES (
             %(id_vendeur)s,
@@ -461,14 +462,16 @@ def ajouter_produit(curseur, id_vendeur, nom, description, prix, id_statut):
             %(description)s,
             %(prix)s,
             %(id_statut)s,
-            CURDATE()
+            CURDATE(),
+            %(date_fin)s
         )
     """, {
         "id_vendeur": id_vendeur,
         "nom": nom,
         "description": description,
         "prix": prix,
-        "id_statut": id_statut
+        "id_statut": id_statut,
+        "date_fin": date_fin
     })
 
     return curseur.lastrowid
@@ -648,7 +651,7 @@ def get_nb_articles_panier(curseur, id_acheteur):
     return curseur.fetchone()["nb"]
 
 
-def modifier_produit(curseur, id_produit, nom, description, prix, id_statut):
+def modifier_produit(curseur, id_produit, nom, description, prix, id_statut, date_fin=None):
     """Modifier un produit dans la bd"""
 
     curseur.execute("""
@@ -656,14 +659,16 @@ def modifier_produit(curseur, id_produit, nom, description, prix, id_statut):
         SET nom = %(nom)s,
             description = %(description)s,
             prix = %(prix)s,
-            id_statut = %(id_statut)s
+            id_statut = %(id_statut)s,
+            date_fin = %(date_fin)s
         WHERE id_produit = %(id_produit)s
     """, {
         "id_produit": id_produit,
         "nom": nom,
         "description": description,
         "prix": prix,
-        "id_statut": id_statut
+        "id_statut": id_statut,
+        "date_fin": date_fin
     })
 
 

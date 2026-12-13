@@ -1,4 +1,4 @@
-from flask import Blueprint, abort, redirect, render_template, request, session, url_for
+from flask import Blueprint, abort, flash, redirect, render_template, request, session, url_for
 import bd
 import os
 from flask import current_app
@@ -63,7 +63,8 @@ def ajouter(id):
             bd.ajouter_au_panier(curseur, session["id_utilisateur"], id)
 
         elif achat["id_acheteur"] != session["id_utilisateur"] or achat["paye"]:
-            abort(409, "Ce produit n'est plus disponible.")
+            flash("Ce produit est déjà dans le panier d'un autre utilisateur.")
+            return redirect(url_for("produits.details_produit", id=id))
 
     return redirect(url_for("panier.voir_panier"))
 

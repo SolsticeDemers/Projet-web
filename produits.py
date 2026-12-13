@@ -298,11 +298,12 @@ def ajouter_produit():
         for s in statuts
     ]
 
-    if form.validate_on_submit():
+    if form.validate_on_submit() and form.date_fin_est_valide():
         nom = request.form["nom"]
         description = request.form["description"]
         prix = float(request.form["prix"])
         id_statut = int(request.form["id_statut"])
+        date_fin = form.date_fin.data if id_statut == 2 else None
         image = request.files.get("image")
 
         with bd.creer_curseur() as curseur:
@@ -312,7 +313,8 @@ def ajouter_produit():
                 nom,
                 description,
                 prix,
-                id_statut
+                id_statut,
+                date_fin
             )
 
         if image and image.filename:
@@ -417,8 +419,12 @@ def modifier_produit(id):
         form.description.data = produit['description']
         form.prix.data = produit['prix']
         form.id_statut.data = produit['id_statut']
+        form.date_fin.data = produit['date_fin']
 
-    if form.validate_on_submit():
+    if form.validate_on_submit() and form.date_fin_est_valide():
+
+        id_statut = int(request.form["id_statut"])
+        date_fin = form.date_fin.data if id_statut == 2 else None
 
         with bd.creer_curseur() as curseur:
             bd.modifier_produit(
@@ -427,7 +433,8 @@ def modifier_produit(id):
                 request.form["nom"],
                 request.form["description"],
                 float(request.form["prix"]),
-                int(request.form["id_statut"])
+                id_statut,
+                date_fin
             )
 
         image = request.files.get("image")
