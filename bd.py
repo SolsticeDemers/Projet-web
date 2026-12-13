@@ -123,8 +123,6 @@ def get_produits_aleatoires(curseur):
     return curseur.fetchall()
 
 
-
-
 def get_utilisateurs_populaires(curseur):
     """Retourne les 3 vendeurs les plus populaires"""
 
@@ -159,9 +157,10 @@ def get_produits(
     limite,
     offset,
     trier_par,
-    ordre
+    ordre,
+    statut=0
 ):
-    """Permet d'obtenir et de trier les produits"""
+    """Permet d'obtenir, filtrer et trier les produits"""
 
     if trier_par == "prix":
 
@@ -194,6 +193,7 @@ def get_produits(
         WHERE p.prix BETWEEN %(min)s AND %(max)s
         AND s.nom_statut <> 'Vendu'
         AND p.archive = FALSE
+        AND (%(statut)s = 0 OR p.id_statut = %(statut)s)
 
         """ + tri + """
 
@@ -204,7 +204,8 @@ def get_produits(
         "min": prix_min,
         "max": prix_max,
         "limite": limite,
-        "offset": offset
+        "offset": offset,
+        "statut": statut
     })
 
     return curseur.fetchall()
@@ -218,9 +219,10 @@ def get_produits_recherche_filtre(
     limite,
     offset,
     trier_par,
-    ordre
+    ordre,
+    statut=0
 ):
-    """Permet de rechercher des produits"""
+    """Permet de rechercher et filtrer des produits"""
 
     if trier_par == "prix":
 
@@ -253,11 +255,11 @@ def get_produits_recherche_filtre(
         WHERE (
             p.nom LIKE %(mot_cle)s
             OR p.description LIKE %(mot_cle)s
-            AND s.nom_statut <> 'Vendu'
         )
         AND p.prix BETWEEN %(min)s AND %(max)s
         AND s.nom_statut <> 'Vendu'
         AND p.archive = FALSE
+        AND (%(statut)s = 0 OR p.id_statut = %(statut)s)
 
         """ + tri + """
 
@@ -269,11 +271,11 @@ def get_produits_recherche_filtre(
         "min": prix_min,
         "max": prix_max,
         "limite": limite,
-        "offset": offset
+        "offset": offset,
+        "statut": statut
     })
 
     return curseur.fetchall()
-
 
 
 def get_utilisateur(curseur, nom, mdp):
@@ -311,7 +313,6 @@ def get_produit_by_id(curseur, id_produit):
     return curseur.fetchone()
 
 
-
 def get_vendeur(curseur, id_utilisateur):
     """Permet d'obtenir un vendeur par son identifiant"""
 
@@ -324,8 +325,6 @@ def get_vendeur(curseur, id_utilisateur):
     })
 
     return curseur.fetchone()
-
-
 
 
 def inserer_utilisateur_bd(curseur, nom, courriel, mdp):
@@ -351,7 +350,6 @@ def inserer_utilisateur_bd(curseur, nom, courriel, mdp):
     return curseur.lastrowid
 
 
-
 def get_nom_unique(curseur, nom):
     """Vérifie l'existence d'un nom"""
 
@@ -366,7 +364,6 @@ def get_nom_unique(curseur, nom):
     })
 
     return curseur.fetchone()
-
 
 
 def get_courriel_unique(curseur, courriel):
@@ -385,7 +382,6 @@ def get_courriel_unique(curseur, courriel):
     return curseur.fetchone()
 
 
-
 def get_nom_utiliser(curseur):
     """Dictionnaire de nom et courriel déjà utilisé"""
 
@@ -398,7 +394,6 @@ def get_nom_utiliser(curseur):
     """)
 
     return curseur.fetchall()
-
 
 
 def get_produits_par_vendeur(curseur, id_vendeur):
@@ -433,6 +428,7 @@ def get_enchere_future(curseur):
             p.description,
             p.prix,
             p.date,
+            p.id_vendeur,
             s.nom_statut
         FROM produit p
         JOIN statut_produit s
@@ -447,7 +443,7 @@ def get_enchere_future(curseur):
     return curseur.fetchall()
 
 
-def ajouter_produit(curseur, id_vendeur, nom, description, prix, id_statut):
+def ajouter_produit(curseur, id_vendeur, nom, description, prix, id_statut, date_fin=None):
     """Ajouter un produit dans la bd"""
 
     curseur.execute("""
@@ -457,7 +453,8 @@ def ajouter_produit(curseur, id_vendeur, nom, description, prix, id_statut):
             description,
             prix,
             id_statut,
-            date
+            date,
+            date_fin
         )
         VALUES (
             %(id_vendeur)s,
@@ -465,14 +462,16 @@ def ajouter_produit(curseur, id_vendeur, nom, description, prix, id_statut):
             %(description)s,
             %(prix)s,
             %(id_statut)s,
-            CURDATE()
+            CURDATE(),
+            %(date_fin)s
         )
     """, {
         "id_vendeur": id_vendeur,
         "nom": nom,
         "description": description,
         "prix": prix,
-        "id_statut": id_statut
+        "id_statut": id_statut,
+        "date_fin": date_fin
     })
 
     return curseur.lastrowid
@@ -489,7 +488,6 @@ def get_statuts(curseur):
     return curseur.fetchall()
 
 
-
 def get_statut_by_Id(curseur, id):
     """Retourne le nom du statut de produit"""
 
@@ -502,7 +500,6 @@ def get_statut_by_Id(curseur, id):
     })
 
     return curseur.fetchone()
-
 
 
 def archiver_produit(curseur, id_produit):
@@ -584,7 +581,6 @@ def supprimer_du_panier(curseur, id_acheteur, id_produit):
     })
 
 
-
 def get_panier(curseur, id_acheteur):
     """Permet de retourner les produits dans le panier"""
 
@@ -608,7 +604,6 @@ def get_panier(curseur, id_acheteur):
     return curseur.fetchall()
 
 
-
 def confirmer_achat(curseur, id_acheteur, id_produit, prix):
     """Permet de confirmer l'achat d'un produit du panier"""
 
@@ -629,7 +624,6 @@ def confirmer_achat(curseur, id_acheteur, id_produit, prix):
     return curseur.rowcount
 
 
-
 def marquer_vendu(curseur, id_produit):
     """Change le statut du produit pour Vendu"""
 
@@ -640,8 +634,6 @@ def marquer_vendu(curseur, id_produit):
     """, {
         "id_produit": id_produit
     })
-
-
 
 
 def get_nb_articles_panier(curseur, id_acheteur):
@@ -659,7 +651,7 @@ def get_nb_articles_panier(curseur, id_acheteur):
     return curseur.fetchone()["nb"]
 
 
-def modifier_produit(curseur, id_produit, nom, description, prix, id_statut):
+def modifier_produit(curseur, id_produit, nom, description, prix, id_statut, date_fin=None):
     """Modifier un produit dans la bd"""
 
     curseur.execute("""
@@ -667,14 +659,16 @@ def modifier_produit(curseur, id_produit, nom, description, prix, id_statut):
         SET nom = %(nom)s,
             description = %(description)s,
             prix = %(prix)s,
-            id_statut = %(id_statut)s
+            id_statut = %(id_statut)s,
+            date_fin = %(date_fin)s
         WHERE id_produit = %(id_produit)s
     """, {
         "id_produit": id_produit,
         "nom": nom,
         "description": description,
         "prix": prix,
-        "id_statut": id_statut
+        "id_statut": id_statut,
+        "date_fin": date_fin
     })
 
 
@@ -724,7 +718,6 @@ def get_notification(curseur, id_utilisateur):
     return curseur.fetchall()
 
 
-
 def get_utilisateur_name(curseur, id):
 
     curseur.execute("""
@@ -736,8 +729,6 @@ def get_utilisateur_name(curseur, id):
     })
 
     return curseur.fetchone()
-
-
 
 
 def update_offer(curseur, id_proposition, approuve):
@@ -752,25 +743,60 @@ def update_offer(curseur, id_proposition, approuve):
     })
 
 
-def create_echange(curseur, id_produit_echange, id_proprio, id_utilisateur, id_produit_offert):
-    curseur.execute("INSERT INTO `echange`( `proprio`, `id_utilisateur`, `produit`, `produit_offert`, `approuver`)"
-                    " VALUES ( %(id_proprio)s,  %(id_utilisateur)s, %(id_produit_echange)s, %(id_produit_offert)s, NULL);", {
-                        'id_proprio': id_proprio,
-                        'id_utilisateur': id_utilisateur,
-                        'id_produit_echange': id_produit_echange,
-                        'id_produit_offert': id_produit_offert
-                    })
+def create_echange(
+    curseur,
+    id_produit_echange,
+    id_proprio,
+    id_utilisateur,
+    id_produit_offert
+):
+
+    curseur.execute("""
+        INSERT INTO echange (
+            proprio,
+            id_utilisateur,
+            produit,
+            produit_offert,
+            approuver
+        )
+        VALUES (
+            %(id_proprio)s,
+            %(id_utilisateur)s,
+            %(id_produit_echange)s,
+            %(id_produit_offert)s,
+            NULL
+        )
+    """, {
+        "id_proprio": id_proprio,
+        "id_utilisateur": id_utilisateur,
+        "id_produit_echange": id_produit_echange,
+        "id_produit_offert": id_produit_offert
+    })
+
     return curseur.lastrowid
 
 
 def create_notif(curseur, id):
     """Notification de la demande d'échange"""
-    curseur.execute("INSERT INTO `notification`( `id_destinataire`, `id_statut`, `notif_vue`, `date`)"
-                    " VALUES (%(id)s, 3 , 0, CURRENT_DATE);", {
-                        'id': id
-                    })
-    return curseur.lastrowid
 
+    curseur.execute("""
+        INSERT INTO notification (
+            id_destinataire,
+            id_statut,
+            notif_vue,
+            date
+        )
+        VALUES (
+            %(id)s,
+            3,
+            0,
+            CURRENT_DATE
+        )
+    """, {
+        "id": id
+    })
+
+    return curseur.lastrowid
 
 
 def create_notif_offrant(curseur, id):
@@ -785,9 +811,7 @@ def create_notif_offrant(curseur, id):
         VALUES (
             (
                 SELECT e.id_utilisateur
-                FROM notification_echange n
-                JOIN echange e
-                    ON n.id_echange = e.id_echange
+                FROM echange e
                 WHERE e.id_echange = %(id)s
             ),
             3,
@@ -799,7 +823,6 @@ def create_notif_offrant(curseur, id):
     })
 
     return curseur.lastrowid
-
 
 
 def create_notif_echange(curseur, id_echange, id_notification):
@@ -835,21 +858,22 @@ def get_notif_echange(curseur, id):
 
     return curseur.fetchone()
 
+
 def get_echange_existant(curseur, produit, id_utilisateur, produit_offert):
 
     curseur.execute("""
-        SELECT
-        *
+        SELECT *
         FROM echange
-        WHERE produit =  %(produit)s AND id_utilisateur =  %(id_utilisateur)s AND produit_offert =  %(produit_offert)s
-    """,
-                    {
-                        'produit': produit,
-                        'id_utilisateur': id_utilisateur,
-                        'produit_offert': produit_offert
-                    })
-    return curseur.fetchone()
+        WHERE produit = %(produit)s
+        AND id_utilisateur = %(id_utilisateur)s
+        AND produit_offert = %(produit_offert)s
+    """, {
+        "produit": produit,
+        "id_utilisateur": id_utilisateur,
+        "produit_offert": produit_offert
+    })
 
+    return curseur.fetchone()
 
 
 def get_nouvelle_notification(curseur, id_utilisateur):
@@ -864,7 +888,6 @@ def get_nouvelle_notification(curseur, id_utilisateur):
     })
 
     return curseur.fetchall()
-
 
 
 def update_notification(curseur, id_proposition, vue):
@@ -1159,7 +1182,9 @@ def get_notif_enchere(curseur, id_notification):
     """Retourne le produit associé à une notification d'enchère"""
 
     curseur.execute("""
-        SELECT p.*
+        SELECT
+            p.*,
+            ne.montant_surenchere
         FROM notification_enchere ne
         JOIN produit p
             ON ne.id_produit = p.id_produit
@@ -1311,15 +1336,79 @@ def get_proposition_echanges(curseur, id_utilisateur):
     return curseur.fetchall()
 
 def update_produit_echange(curseur, id, id_utilisateur):
-    curseur.execute("UPDATE `produit` SET `id_vendeur`= %(id_utilisateur)s WHERE id_produit = %(id)s;",
-                    {
-                        'id_utilisateur': id_utilisateur,
-                        'id': id
-                    })
 
-def get_echange_by_id(curseur, id ):
-    curseur.execute("SELECT * FROM echange WHERE id_echange = %(id)s;",
-                        {
-                            'id': id
-                        })
+    curseur.execute("""
+        UPDATE produit
+        SET id_vendeur = %(id_utilisateur)s
+        WHERE id_produit = %(id)s
+    """, {
+        "id_utilisateur": id_utilisateur,
+        "id": id
+    })
+
+
+def get_echange_by_id(curseur, id):
+
+    curseur.execute("""
+        SELECT *
+        FROM echange
+        WHERE id_echange = %(id)s
+    """, {
+        "id": id
+    })
+
     return curseur.fetchone()
+
+
+def get_utilisateurs(curseur):
+    """Retourne tous les utilisateurs par ordre alphabétique"""
+
+    curseur.execute("""
+        SELECT
+            id_utilisateur,
+            nom
+        FROM utilisateur
+        ORDER BY nom ASC
+    """)
+
+    return curseur.fetchall()
+
+
+def create_notif_surenchere(curseur, id_utilisateur, id_produit, montant):
+    """Informe l'ancien meilleur enchérisseur que sa mise a été dépassée"""
+
+    curseur.execute("""
+        INSERT INTO notification (
+            id_destinataire,
+            id_statut,
+            notif_vue,
+            date
+        )
+        VALUES (
+            %(id_utilisateur)s,
+            2,
+            0,
+            CURRENT_DATE
+        )
+    """, {
+        "id_utilisateur": id_utilisateur
+    })
+
+    id_notification = curseur.lastrowid
+
+    curseur.execute("""
+        INSERT INTO notification_enchere (
+            id_notification,
+            id_produit,
+            montant_surenchere
+        )
+        VALUES (
+            %(id_notification)s,
+            %(id_produit)s,
+            %(montant)s
+        )
+    """, {
+        "id_notification": id_notification,
+        "id_produit": id_produit,
+        "montant": montant
+    })

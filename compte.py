@@ -81,7 +81,9 @@ def authentification():
     if est_valide:
         with bd.creer_curseur() as curseur:
             utilisateur = bd.get_utilisateur(
-                curseur, nom, hacher_mdp(mdp)
+                curseur,
+                nom,
+                hacher_mdp(mdp)
             )
 
         if utilisateur is None:
@@ -274,7 +276,11 @@ def profil():
     id_utilisateur = session["id_utilisateur"]
 
     with bd.creer_curseur() as curseur:
-        utilisateur = bd.get_vendeur(curseur, id_utilisateur)
+
+        utilisateur = bd.get_vendeur(
+            curseur,
+            id_utilisateur
+        )
 
         if utilisateur is None:
             abort(404)
@@ -292,6 +298,7 @@ def profil():
         }
 
         for produit in produits:
+
             produit["code_statut"] = codes_statut.get(
                 produit["nom_statut"],
                 ""
@@ -323,7 +330,8 @@ def profil():
 
         if os.path.exists(chemin_image_vendeur):
             image_vendeur = (
-                current_app.config["ROUTE_IMAGES"] + nom_image_vendeur
+                current_app.config["ROUTE_IMAGES"]
+                + nom_image_vendeur
             )
 
         else:
@@ -331,8 +339,6 @@ def profil():
                 "static",
                 filename="images/default_user.png"
             )
-
-       
 
         return render_template(
             'profil.jinja',
@@ -362,7 +368,9 @@ def modifier_profil():
     )
 
     if os.path.exists(chemin_image):
-        image_vendeur = current_app.config["ROUTE_IMAGES"] + nom_image
+        image_vendeur = (
+            current_app.config["ROUTE_IMAGES"] + nom_image
+        )
 
     else:
         image_vendeur = url_for(
@@ -371,12 +379,17 @@ def modifier_profil():
         )
 
     with bd.creer_curseur() as curseur:
-        utilisateur = bd.get_vendeur(curseur, id_utilisateur)
+
+        utilisateur = bd.get_vendeur(
+            curseur,
+            id_utilisateur
+        )
 
         if utilisateur is None:
             abort(404)
 
         if request.method == "GET":
+
             form.nom.data = utilisateur["nom"]
             form.courriel.data = utilisateur["courriel"]
 
@@ -390,59 +403,75 @@ def modifier_profil():
             )
 
             if compte_nom and compte_nom["id_utilisateur"] != id_utilisateur:
+
                 form.nom.errors.append(
                     "Ce nom est déjà utilisé."
                 )
+
                 erreur = True
 
             if not regex_courriel.fullmatch(form.courriel.data):
+
                 form.courriel.errors.append(
                     "Veuillez entrer un courriel valide."
                 )
+
                 erreur = True
 
             else:
+
                 compte_courriel = bd.get_courriel_unique(
                     curseur,
                     form.courriel.data
                 )
 
                 if compte_courriel and compte_courriel["id_utilisateur"] != id_utilisateur:
+
                     form.courriel.errors.append(
                         "Ce courriel est déjà utilisé."
                     )
+
                     erreur = True
 
             mdp_actuel = form.mdp_actuel.data or ""
             nouveau_mdp = form.mdp1.data or ""
             confirmation_mdp = form.mdp2.data or ""
 
-            # Si les trois champs sont vides, le mot de passe ne change pas.
+            # Si les trois champs sont vides,
+            # le mot de passe ne change pas.
 
             if mdp_actuel or nouveau_mdp or confirmation_mdp:
 
                 if not mdp_actuel:
+
                     form.mdp_actuel.errors.append(
                         "Veuillez entrer votre mot de passe actuel."
                     )
+
                     erreur = True
 
                 elif hacher_mdp(mdp_actuel) != utilisateur["mot_de_passe"]:
+
                     form.mdp_actuel.errors.append(
                         "Le mot de passe actuel est incorrect."
                     )
+
                     erreur = True
 
                 if not nouveau_mdp:
+
                     form.mdp1.errors.append(
                         "Veuillez entrer un nouveau mot de passe."
                     )
+
                     erreur = True
 
                 if nouveau_mdp != confirmation_mdp:
+
                     form.mdp2.errors.append(
                         "Les nouveaux mots de passe ne correspondent pas."
                     )
+
                     erreur = True
 
             if not erreur:
@@ -455,6 +484,7 @@ def modifier_profil():
                 )
 
                 if nouveau_mdp:
+
                     bd.modifier_mot_de_passe(
                         curseur,
                         id_utilisateur,
@@ -519,11 +549,14 @@ def profil_public(id_utilisateur):
         )
 
         if os.path.exists(chemin_image):
+
             produit["src"] = (
-                current_app.config["ROUTE_IMAGES"] + nom_image
+                current_app.config["ROUTE_IMAGES"]
+                + nom_image
             )
 
         else:
+
             produit["src"] = url_for(
                 "static",
                 filename="images/default.png"
@@ -537,11 +570,14 @@ def profil_public(id_utilisateur):
     )
 
     if os.path.exists(chemin_image_vendeur):
+
         image_vendeur = (
-            current_app.config["ROUTE_IMAGES"] + nom_image_vendeur
+            current_app.config["ROUTE_IMAGES"]
+            + nom_image_vendeur
         )
 
     else:
+
         image_vendeur = url_for(
             "static",
             filename="images/default_user.png"
@@ -552,4 +588,44 @@ def profil_public(id_utilisateur):
         utilisateur=utilisateur,
         produits=produits,
         image_vendeur=image_vendeur
+    )
+
+
+@bp_compte.route("/utilisateurs")
+def utilisateurs():
+    """Affiche la liste de tous les utilisateurs"""
+
+    with bd.creer_curseur() as curseur:
+
+        vendeurs = bd.get_utilisateurs(curseur)
+
+    for vendeur in vendeurs:
+
+        nom_image = (
+            f"vendeur_{vendeur['id_utilisateur']}.png"
+        )
+
+        chemin_image = os.path.join(
+            current_app.config["CHEMIN_IMAGES"],
+            nom_image
+        )
+
+        if os.path.exists(chemin_image):
+
+            vendeur["src"] = (
+                current_app.config["ROUTE_IMAGES"]
+                + nom_image
+            )
+
+        else:
+
+            vendeur["src"] = url_for(
+                "static",
+                filename="images/default_user.png"
+            )
+
+    return render_template(
+        "utilisateurs.jinja",
+        titre="Tous les utilisateurs",
+        vendeurs=vendeurs
     )

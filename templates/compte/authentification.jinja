@@ -51,20 +51,26 @@
                             Mot de passe :
                         </label>
 
-                        <input
-                            type="password"
-                            name="mdp"
-                            id="mdp"
-                            class="form-control {{ classe_mdp | default('') }}"
-                        >
+                        <div class="input-group">
+                            <input
+                                type="password"
+                                name="mdp"
+                                id="mdp"
+                                class="form-control {{ classe_mdp | default('') }}"
+                            >
+                            <button type="button" class="btn btn-outline-secondary bouton-oeil" data-cible="mdp"
+                                aria-label="Afficher le mot de passe">
+                                <i class="bi bi-eye"></i>
+                            </button>
 
-                        {% if erreur_mdp %}
+                            {% if erreur_mdp %}
 
-                            <div id="erreur-mdp" class="invalid-feedback">
-                                {{ erreur_mdp }}
-                            </div>
+                                <div id="erreur-mdp" class="invalid-feedback">
+                                    {{ erreur_mdp }}
+                                </div>
 
-                        {% endif %}
+                            {% endif %}
+                        </div>
 
                     </div>
 
@@ -98,5 +104,7 @@
     </div>
 
 </div>
+
+<script src="{{ url_for('static', filename='js/voir_mdp.js') }}"></script>
 
 {% endblock %}

@@ -77,6 +77,8 @@
                         name="mise"
                         id="mise"
                         step="0.01"
+                        min="{{ produit.prix }}"
+                        value="{{ produit.prix }}"
                         placeholder="Votre mise"
                         class="form-control {% if erreur %}is-invalid{% endif %}"
                     >
