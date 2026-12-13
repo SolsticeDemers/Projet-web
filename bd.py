@@ -1268,11 +1268,41 @@ def get_historique_echanges(curseur, id_utilisateur):
                 WHEN e.id_utilisateur = %(id_utilisateur)s THEN e.proprio
                 ELSE e.id_utilisateur
             END
-        WHERE e.approuver = 1
+        WHERE (e.approuver = 1)
         AND (
             e.id_utilisateur = %(id_utilisateur)s
             OR e.proprio = %(id_utilisateur)s
         )
+        ORDER BY e.id_echange DESC
+    """, {
+        "id_utilisateur": id_utilisateur
+    })
+
+    return curseur.fetchall()
+
+def get_proposition_echanges(curseur, id_utilisateur):
+    """Retourne l'historique des échanges"""
+
+    curseur.execute("""
+        SELECT
+            e.id_echange,
+            e.id_utilisateur AS id_offrant,
+            e.produit AS id_produit_demande,
+            d.nom AS nom_produit_demande,
+            e.produit_offert AS id_produit_offert,
+            offert.nom AS nom_produit_offert,
+            partenaire.nom AS nom_partenaire,
+            e.approuver
+        FROM echange e
+        JOIN produit d
+            ON d.id_produit = e.produit
+        LEFT JOIN produit offert
+            ON offert.id_produit = e.produit_offert
+        JOIN utilisateur partenaire
+            ON partenaire.id_utilisateur =  e.proprio
+        WHERE 
+            e.id_utilisateur = %(id_utilisateur)s
+    
         ORDER BY e.id_echange DESC
     """, {
         "id_utilisateur": id_utilisateur

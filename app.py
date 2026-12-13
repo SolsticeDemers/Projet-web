@@ -179,7 +179,7 @@ def index():
             )
 
 
-    return render_template(
+    response = make_response(render_template(
         "index.jinja",
         titre="Accueil",
         nouveaux_produits=nouveaux_produits,
@@ -188,7 +188,7 @@ def index():
         produit_du_jour=produit_du_jour,
         produits_aleatoires=produits_aleatoires,
         nav_transparente=True
-    )
+    ))
 
     response.set_cookie('mode_echange', 'False')
 

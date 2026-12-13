@@ -136,7 +136,6 @@
 
         </div>
         {% elif  request.cookies.get('mode_echange') == 'False' %}
-        {# {% else %} #}
         <div class="carte-produit carte-mon-produit">
 
             <div class="image-produit">
@@ -201,6 +200,7 @@
                         <span></span>
                     </div>
 
+                {% endif %}
                 {% endif %}
 
             {% endfor %}

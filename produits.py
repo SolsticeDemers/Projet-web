@@ -442,10 +442,16 @@ def transactions():
             id_utilisateur
         )
 
+        propositions = bd.get_proposition_echanges(
+            curseur,
+            id_utilisateur
+            )
+
     afficher_images(achats)
     afficher_images(encheres)
 
     produits_echanges = []
+    proposition_echange =[]
 
     for echange in echanges:
         produit_demande = {
@@ -473,13 +479,39 @@ def transactions():
         if produit_offert is not None:
             produits_echanges.append(produit_offert)
 
+    for proposition in propositions:
+        produit_demande = {
+            "id_produit": proposition["id_produit_demande"],
+            "nom": proposition["nom_produit_demande"]
+        }
+
+        produit_offert = None
+
+        if proposition["id_produit_offert"] is not None:
+            produit_offert = {
+                "id_produit": proposition["id_produit_offert"],
+                "nom": proposition["nom_produit_offert"]
+            }
+
+        proposition["produit_propose"] = produit_offert
+        proposition["produit_autre"] = produit_demande
+       
+
+        proposition_echange.append(produit_demande)
+
+        if produit_offert is not None:
+            proposition_echange.append(produit_offert)
+
     afficher_images(produits_echanges)
+    afficher_images(proposition_echange)
+
 
     return render_template(
         "historique.jinja",
         achats=achats,
         encheres=encheres,
         echanges=echanges,
+        propositions = propositions,
         tri=tri
     )
 

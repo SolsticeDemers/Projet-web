@@ -36,6 +36,75 @@
 
     </form>
 
+     <div class="row mt-4">
+    <div class="col-12">
+        <div class="border rounded p-4">
+
+            <h3 class="mb-4">Proposition d'échange en attente</h3>
+            <hr>
+
+            {% for proposition in propositions %}
+            {% if proposition.approuver == None %}
+            <div class="py-3 border-bottom">
+
+                <h4>Demande d'échange avec {{ proposition.nom_partenaire }}</h4>
+
+                <div class="row g-3">
+
+                    <div class="col-md-6">
+
+                        {% if proposition.produit_propose %}
+                        <a href="/produits/{{ proposition.produit_propose.id_produit }}"
+                           class="row align-items-center h-100 p-2 lien-transaction">
+
+                            <div class="col-4">
+                                <img src="{{ proposition.produit_propose.src }}"
+                                     alt="{{ proposition.produit_propose.nom }}"
+                                     class="img-fluid rounded image-transaction">
+                            </div>
+
+                            <div class="col-8">
+                                <h5>Produit demandé</h5>
+                                <p class="mb-0">{{ proposition.produit_propose.nom }}</p>
+                            </div>
+
+                        </a>
+                        
+                        {% endif %}
+
+                    </div>
+
+                    <div class="col-md-6 border-start">
+
+                        {% if proposition.produit_autre %}
+                        <a href="/produits/{{ proposition.produit_autre.id_produit }}"
+                           class="row align-items-center h-100 p-2 lien-transaction">
+
+                            <div class="col-4">
+                                <img src="{{ proposition.produit_autre.src }}"
+                                     alt="{{ proposition.produit_autre.nom }}"
+                                     class="img-fluid rounded image-transaction">
+                            </div>
+                            <div class="col-8">
+                                <h5>Produit offert</h5>
+                                <p class="mb-0">{{ proposition.produit_autre.nom }}</p>
+                            </div>
+                        </a>
+                        {% endif %}
+
+                    </div>
+
+                </div>
+            </div>
+            
+            {% else %}
+            <p>Vous n'avez aucune demande d'échange en attente.</p>
+            {% endif %}
+            {% endfor %}
+
+        </div>
+    </div>
+</div>
     <div class="row">
         <div class="col-12">
             <div class="border rounded p-4">
