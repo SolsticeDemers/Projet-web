@@ -258,7 +258,7 @@ CREATE TABLE IF NOT EXISTS `produit` (
   `id_vendeur` int NOT NULL,
   `id_statut` int NOT NULL,
   `date` date NOT NULL,
-  `date_fin` date NOT NULL,
+  `date_fin` date DEFAULT NULL,
   `archive` tinyint(1) NOT NULL DEFAULT '0',
   PRIMARY KEY (`id_produit`),
   KEY `id_vendeur` (`id_vendeur`),

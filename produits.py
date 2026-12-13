@@ -303,6 +303,7 @@ def ajouter_produit():
         description = request.form["description"]
         prix = float(request.form["prix"])
         id_statut = int(request.form["id_statut"])
+        date_fin = form.date_fin.data if id_statut == 2 else None
         image = request.files.get("image")
 
         with bd.creer_curseur() as curseur:
@@ -312,7 +313,8 @@ def ajouter_produit():
                 nom,
                 description,
                 prix,
-                id_statut
+                id_statut,
+                date_fin
             )
 
         if image and image.filename:

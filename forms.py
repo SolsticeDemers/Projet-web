@@ -1,8 +1,9 @@
 from flask_wtf import FlaskForm
 from flask_wtf.file import FileField, FileAllowed
-from wtforms import StringField, TextAreaField, DecimalField, PasswordField
+from datetime import date
+from wtforms import DateField, StringField, TextAreaField, DecimalField, PasswordField
 from wtforms import RadioField, SubmitField
-from wtforms.validators import DataRequired, InputRequired, Optional, NumberRange, Length
+from wtforms.validators import DataRequired, InputRequired, Optional, NumberRange, Length, ValidationError
 
 
 class AjouterProduitForm(FlaskForm):
@@ -36,6 +37,20 @@ class AjouterProduitForm(FlaskForm):
             FileAllowed(["png", "jpg", "jpeg"], "Images PNG ou JPG seulement.")
         ]
     )
+
+    date_fin = DateField(
+    "Date de fin de l'enchère",
+    format="%Y-%m-%d",
+    validators=[Optional()]
+    )
+
+    def validate_date_fin(self, champ):
+        if self.id_statut.data == 2:
+            if champ.data is None:
+                raise ValidationError("La date de fin est obligatoire pour une enchère.")
+            if champ.data <= date.today():
+                raise ValidationError("La date de fin doit être dans le futur.")
+
     submit = SubmitField("Ajouter le produit")
 
 class ArchiverProduitForm(FlaskForm):
