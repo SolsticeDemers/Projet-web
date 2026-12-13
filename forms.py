@@ -45,11 +45,16 @@ class AjouterProduitForm(FlaskForm):
     )
 
     def validate_date_fin(self, champ):
-        if self.id_statut.data == 2:
-            if champ.data is None:
-                raise ValidationError("La date de fin est obligatoire pour une enchère.")
+        if self.id_statut.data == 2 and champ.data is not None:
             if champ.data <= date.today():
                 raise ValidationError("La date de fin doit être dans le futur.")
+
+    def date_fin_est_valide(self):
+        if self.id_statut.data == 2 and self.date_fin.data is None:
+            self.date_fin.errors.append("La date de fin est obligatoire pour une enchère.")
+            return False
+
+        return True
 
     submit = SubmitField("Ajouter le produit")
 

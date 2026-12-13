@@ -162,12 +162,14 @@
                         data-img-initiale="{{ url_for('static', filename='images/default.png') }}"
                         alt="Aperçu de l'image du produit" class="img-thumbnail d-block mb-2 image-actuelle">
 
-
+                    <button type="button" id="retirer-image" class="btn-vintage d-none mb-4">
+                        Retirer l'image
+                    </button>
+                    
                     {{ form.image(
                     class="form-control",
                     accept=".png,.jpg,.jpeg"
                     ) }}
-
 
                     {% for erreur in form.image.errors %}
 

@@ -18,13 +18,13 @@ app.register_blueprint(bp_api, url_prefix='/api')
 app.register_blueprint(bp_notification, url_prefix='/notification')
 app.secret_key = os.getenv("SECRET_SESSION")
 
-app.config["ROUTE_IMAGES"] = "/images/utiles/"
+app.config["ROUTE_IMAGES"] = "/images/utils/"
 
 app.config["CHEMIN_IMAGES"] = os.path.join(
     app.root_path,
     "static",
     "images",
-    "utiles"
+    "utils"
 )
 
 

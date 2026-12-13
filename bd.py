@@ -651,7 +651,7 @@ def get_nb_articles_panier(curseur, id_acheteur):
     return curseur.fetchone()["nb"]
 
 
-def modifier_produit(curseur, id_produit, nom, description, prix, id_statut):
+def modifier_produit(curseur, id_produit, nom, description, prix, id_statut, date_fin=None):
     """Modifier un produit dans la bd"""
 
     curseur.execute("""
@@ -659,14 +659,16 @@ def modifier_produit(curseur, id_produit, nom, description, prix, id_statut):
         SET nom = %(nom)s,
             description = %(description)s,
             prix = %(prix)s,
-            id_statut = %(id_statut)s
+            id_statut = %(id_statut)s,
+            date_fin = %(date_fin)s
         WHERE id_produit = %(id_produit)s
     """, {
         "id_produit": id_produit,
         "nom": nom,
         "description": description,
         "prix": prix,
-        "id_statut": id_statut
+        "id_statut": id_statut,
+        "date_fin": date_fin
     })
 
 

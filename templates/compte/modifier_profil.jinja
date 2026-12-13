@@ -14,12 +14,7 @@
             </h2>
 
 
-            <form
-                method="post"
-                enctype="multipart/form-data"
-                novalidate
-                class="d-grid gap-4 formulaire-vintage"
-            >
+            <form method="post" enctype="multipart/form-data" novalidate class="d-grid gap-4 formulaire-vintage">
 
                 {{ form.hidden_tag() }}
 
@@ -63,22 +58,15 @@
                 <div class="mb-3">
 
 
-                    <button
-                        type="button"
-                        class="btn btn-secondary btn-vintage-secondaire"
-                        data-bs-toggle="collapse"
+                    <button type="button" class="btn btn-secondary btn-vintage-secondaire" data-bs-toggle="collapse"
                         data-bs-target="#section-mot-de-passe"
                         aria-expanded="{{ 'true' if request.method == 'POST' else 'false' }}"
-                        aria-controls="section-mot-de-passe"
-                    >
+                        aria-controls="section-mot-de-passe">
                         Modifier le mot de passe
                     </button>
 
 
-                    <div
-                        class="collapse {% if request.method == 'POST' %}show{% endif %}"
-                        id="section-mot-de-passe"
-                    >
+                    <div class="collapse {% if request.method == 'POST' %}show{% endif %}" id="section-mot-de-passe">
 
 
                         <div class="mb-3 mt-3">
@@ -86,8 +74,8 @@
                             {{ form.mdp_actuel.label(class="form-label") }}
 
                             {{ form.mdp_actuel(
-                                class="form-control",
-                                autocomplete="current-password"
+                            class="form-control",
+                            autocomplete="current-password"
                             ) }}
 
 
@@ -107,8 +95,8 @@
                             {{ form.mdp1.label(class="form-label") }}
 
                             {{ form.mdp1(
-                                class="form-control",
-                                autocomplete="new-password"
+                            class="form-control",
+                            autocomplete="new-password"
                             ) }}
 
 
@@ -128,8 +116,8 @@
                             {{ form.mdp2.label(class="form-label") }}
 
                             {{ form.mdp2(
-                                class="form-control",
-                                autocomplete="new-password"
+                            class="form-control",
+                            autocomplete="new-password"
                             ) }}
 
 
@@ -155,18 +143,17 @@
                     {{ form.image.label(class="form-label") }}
 
 
-                    <img
-                        id="apercu-image"
-                        src="{{ image_vendeur }}"
-                        data-img-initiale="{{ image_vendeur }}"
-                        alt="Image de profil actuelle"
-                        class="img-thumbnail d-block mb-2 image-actuelle"
-                    >
+                    <img id="apercu-image" src="{{ image_vendeur }}" data-img-initiale="{{ image_vendeur }}"
+                        alt="Image de profil actuelle" class="img-thumbnail d-block mb-2 image-actuelle">
+
+                    <button type="button" id="retirer-image" class="btn-vintage d-none mb-4">
+                        Retirer l'image
+                    </button>
 
 
                     {{ form.image(
-                        class="form-control",
-                        accept=".png,.jpg,.jpeg"
+                    class="form-control",
+                    accept=".png,.jpg,.jpeg"
                     ) }}
 
 
@@ -184,10 +171,7 @@
 
                 <div class="actions d-flex justify-content-end mb-5">
 
-                    <button
-                        type="submit"
-                        class="button btn-vintage"
-                    >
+                    <button type="submit" class="button btn-vintage">
                         Enregistrer les modifications
                     </button>
 
