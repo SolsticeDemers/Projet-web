@@ -8,7 +8,11 @@
 
         <div class="d-flex flex-column align-items-center">
 
-            <img src="{{ image_vendeur }}" alt="Image de profil de {{ utilisateur.nom }}" class="profil-avatar">
+            <img
+                src="{{ image_vendeur }}"
+                alt="Image de profil de {{ utilisateur.nom }}"
+                class="profil-avatar"
+            >
 
         </div>
 
@@ -56,11 +60,11 @@
             </a>
 
             <a
-    href="{{ url_for('produits.transactions') }}"
-    class="bouton-secondaire"
->
-    <span>Mes transactions</span>
-</a>
+                href="{{ url_for('produits.transactions') }}"
+                class="bouton-secondaire"
+            >
+                <span>Mes transactions</span>
+            </a>
 
             <a
                 href="/produits/ajouter_produit"
@@ -79,139 +83,157 @@
 
 <section class="container my-4 page-profil">
 
-    <h2 class="titre-mes-produits">
-        Mes produits
-    </h2>
+    {% set mode_echange = request.cookies.get('mode_echange') == 'True' %}
 
+    {% if mode_echange %}
 
-    {% if produits %}
+        <h2 class="titre-mes-produits">
+            Choisissez un produit à échanger
+        </h2>
+
+    {% else %}
+
+        <h2 class="titre-mes-produits">
+            Mes produits
+        </h2>
+
+    {% endif %}
+
 
     <div class="liste-mes-produits">
 
-        {% for produit in produits %}
-        {% if request.cookies.get('mode_echange') == 'True' and produit.nom_statut != "Vendu" %}
+        {% for produit in produits if not mode_echange or produit.nom_statut != "Vendu" %}
 
-        <div class="carte-produit carte-mon-produit">
+            <div class="carte-produit carte-mon-produit">
 
-            <div class="image-produit">
-
-                <a href="/produits/{{ produit.id_produit }}">
-
-                    <img src="{{ produit.src or url_for('static', filename='images/default.png') }}"
-                        alt="{{ produit.nom }}">
-
-                </a>
-
-                <span class="badge-statut badge-{{ produit.code_statut }}">
-                    {{ produit.nom_statut }}
-                </span>
-
-            </div>
-
-
-            <div class="contenu-produit">
-
-                <h3>
+                <div class="image-produit">
 
                     <a href="/produits/{{ produit.id_produit }}">
-                        {{ produit.nom }}
+
+                        <img
+                            src="{{ produit.src or url_for('static', filename='images/default.png') }}"
+                            alt="{{ produit.nom }}"
+                        >
+
                     </a>
 
-                </h3>
-
-                <p>
-                    {{ produit.description }}
-                </p>
-
-                <p class="prix">
-                    {{ produit.prix }} $
-                </p>
-            </div>
-
-            <div class="actions">
-                
-                <a href="/notification/creer_echange/{{produit.id_produit}}">Choisir</a>
-                
-            </div>
-
-        </div>
-        {% elif  request.cookies.get('mode_echange') == 'False' %}
-        {# {% else %} #}
-        <div class="carte-produit carte-mon-produit">
-
-            <div class="image-produit">
-
-                <a href="/produits/{{ produit.id_produit }}">
-
-                    <img src="{{ produit.src or url_for('static', filename='images/default.png') }}"
-                        alt="{{ produit.nom }}">
-
-                </a>
-
-                <span class="badge-statut badge-{{ produit.code_statut }}">
-                    {{ produit.nom_statut }}
-                </span>
-
-            </div>
-
-
-            <div class="contenu-produit">
-
-                <h3>
-
-                    <a href="/produits/{{ produit.id_produit }}">
-                        {{ produit.nom }}
-                    </a>
-
-                </h3>
-
-                <p>
-                    {{ produit.description }}
-                </p>
-
-                <p class="prix">
-                    {{ produit.prix }} $
-                </p>
-            </div>
-
-            <div class="actions">
-                
-                <a href="{{ url_for('produits.modifier_produit', id=produit.id_produit) }}" class="btn-modifier">
-                    Modifier
-                </a>
-
-                <form action="{{ url_for('produits.archiver_produit', id=produit.id_produit) }}" method="post">
-
-                    {{ form_archiver.hidden_tag() }}
-
-                    <button type="submit" class="btn-supprimer">
-                        Supprimer
-                    </button>
-
-                </form>
-                
-            </div>
+                    <span class="badge-statut badge-{{ produit.code_statut }}">
+                        {{ produit.nom_statut }}
+                    </span>
 
                 </div>
 
 
-                {% if not loop.last %}
+                <div class="contenu-produit">
 
-                    <div class="separateur-produits-profil">
-                        <span></span>
-                    </div>
+                    <h3>
 
-                {% endif %}
+                        <a href="/produits/{{ produit.id_produit }}">
+                            {{ produit.nom }}
+                        </a>
 
-            {% endfor %}
+                    </h3>
+
+                    <p>
+                        {{ produit.description }}
+                    </p>
+
+                    <p class="prix">
+                        {{ produit.prix }} $
+                    </p>
+
+                </div>
+
+
+                <div class="actions">
+
+                    {% if mode_echange %}
+
+                        <a
+                            href="/notification/creer_echange/{{ produit.id_produit }}"
+                            class="btn-action-produit"
+                        >
+                            Choisir
+                        </a>
+
+                    {% else %}
+
+                        {% if produit.nom_statut != "Vendu" %}
+
+                            <a
+                                href="{{ url_for('produits.modifier_produit', id=produit.id_produit) }}"
+                                class="btn-modifier"
+                            >
+                                Modifier
+                            </a>
+
+                        {% endif %}
+
+                        <form
+                            action="{{ url_for('produits.archiver_produit', id=produit.id_produit) }}"
+                            method="post"
+                        >
+
+                            {{ form_archiver.hidden_tag() }}
+
+                            <button
+                                type="submit"
+                                class="btn-supprimer"
+                            >
+                                Supprimer
+                            </button>
+
+                        </form>
+
+                    {% endif %}
+
+                </div>
+
+            </div>
+
+
+            {% if not loop.last %}
+
+                <div class="separateur-produits-profil">
+                    <span></span>
+                </div>
+
+            {% endif %}
+
+
+        {% else %}
+
+            {% if mode_echange %}
+
+                <p class="aucun-produit">
+                    Vous n'avez aucun produit disponible pour un échange.
+                </p>
+
+            {% else %}
+
+                <p class="aucun-produit">
+                    Vous n'avez ajouté aucun produit.
+                </p>
+
+            {% endif %}
+
+        {% endfor %}
 
     </div>
 
-    {% else %}
 
-        <p class="aucun-produit">
-            Vous n'avez ajouté aucun produit.
-        </p>
+    {% if mode_echange %}
+
+        <div class="actions mt-4 justify-content-center">
+
+            <a
+                href="{{ url_for('index') }}"
+                class="btn-vintage-secondaire"
+            >
+                Annuler l'échange
+            </a>
+
+        </div>
 
     {% endif %}
 

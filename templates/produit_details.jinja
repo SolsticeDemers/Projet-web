@@ -119,17 +119,17 @@
                                 Ajouter au panier
                             </button>
 
-                    </form>
-                    {% elif produit.id_statut == 3  %}
-                    
+                        </form>
 
-                        <a href="/notification/faire_echange/{{ produit.id_produit }}" class="button">
+                    {% elif produit.id_statut == 3 %}
+
+                        <a
+                            href="/notification/faire_echange/{{ produit.id_produit }}"
+                            class="button btn-vintage"
+                        >
                             Échanger
                         </a>
 
-                   
-
-                    {% endif %}
                     {% endif %}
 
                 {% endif %}
@@ -137,12 +137,16 @@
 
                 {% if est_connecte and produit.id_vendeur == session.id_utilisateur %}
 
-                    <a
-                        href="/produits/{{ id }}/modifier"
-                        class="button btn-vintage-secondaire"
-                    >
-                        Modifier
-                    </a>
+                    {% if produit.id_statut != 4 %}
+
+                        <a
+                            href="/produits/{{ id }}/modifier"
+                            class="button btn-vintage-secondaire"
+                        >
+                            Modifier
+                        </a>
+
+                    {% endif %}
 
 
                     <button

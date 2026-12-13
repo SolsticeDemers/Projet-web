@@ -2,9 +2,7 @@
 
 {% block contenu %}
 
-
 <section class="section-recherche">
-
 
     <div class="entete-recherche">
 
@@ -12,13 +10,11 @@
             Rechercher
         </h1>
 
-
         <form
             method="get"
             action="{{ url_for('recherche_produits') }}"
             class="form-recherche-page"
         >
-
 
             <div class="barre-recherche-page">
 
@@ -26,7 +22,7 @@
                     type="search"
                     name="mot_cle"
                     value="{{ mot_cle }}"
-                    placeholder="Rechercher sur VintageMarket "
+                    placeholder="Rechercher sur VintageMarket"
                 >
 
                 <button
@@ -38,9 +34,7 @@
 
             </div>
 
-
             <div class="filtres-recherche">
-
 
                 <div class="filtre-prix">
 
@@ -58,7 +52,6 @@
 
                 </div>
 
-
                 <div class="filtre-prix">
 
                     <label>
@@ -75,6 +68,45 @@
 
                 </div>
 
+                <div class="filtre-tri">
+
+                    <label for="statut">
+                        Statut
+                    </label>
+
+                    <select name="statut" id="statut">
+
+                        <option
+                            value="0"
+                            {% if statut == 0 %}selected{% endif %}
+                        >
+                            Tous les statuts
+                        </option>
+
+                        <option
+                            value="1"
+                            {% if statut == 1 %}selected{% endif %}
+                        >
+                            En vente
+                        </option>
+
+                        <option
+                            value="2"
+                            {% if statut == 2 %}selected{% endif %}
+                        >
+                            Aux enchères
+                        </option>
+
+                        <option
+                            value="3"
+                            {% if statut == 3 %}selected{% endif %}
+                        >
+                            À échanger
+                        </option>
+
+                    </select>
+
+                </div>
 
                 <div class="filtre-tri">
 
@@ -116,7 +148,6 @@
 
                 </div>
 
-
                 <button
                     type="submit"
                     class="bouton-filtrer"
@@ -124,18 +155,14 @@
                     Filtrer
                 </button>
 
-
             </div>
-
 
         </form>
 
     </div>
 
 
-
     <div class="resultats-recherche">
-
 
         {% if mot_cle %}
 
@@ -176,17 +203,13 @@
         {% endif %}
 
 
-
         <div class="grille-produits">
 
             {% for produit in produits %}
 
-
                 <div class="carte-produit">
 
-
                     <div class="image-produit">
-
 
                         {% if produit.src %}
 
@@ -197,19 +220,15 @@
 
                         {% endif %}
 
-
                         <span class="badge-statut
 
                             {% if produit.nom_statut == 'En vente' %}
-
                                 badge-vente
 
                             {% elif produit.nom_statut == 'Aux enchères' %}
-
                                 badge-enchere
 
                             {% elif produit.nom_statut == 'À échanger' %}
-
                                 badge-echange
 
                             {% endif %}
@@ -220,83 +239,75 @@
 
                         </span>
 
-
                     </div>
 
 
-
                     <div class="contenu-produit">
-
 
                         <h3>
                             {{ produit.nom }}
                         </h3>
 
-
                         <p class="prix">
                             {{ produit.prix }} $
                         </p>
 
-
-
                         <div class="actions">
 
+                            {% if "id_utilisateur" in session %}
 
-                        {% if "id_utilisateur" in session %}
-                            {% if session['id_utilisateur'] != produit.id_vendeur %}
-                            {% if produit.nom_statut == "En vente" %}
+                                {% if session['id_utilisateur'] != produit.id_vendeur %}
 
-                                    <form
-                                        method="POST"
-                                        action="/panier/ajouter/{{ produit.id_produit }}"
-                                    >
+                                    {% if produit.nom_statut == "En vente" %}
 
-                                        {{ form_panier.hidden_tag() }}
+                                        <form
+                                            method="POST"
+                                            action="/panier/ajouter/{{ produit.id_produit }}"
+                                        >
 
+                                            {{ form_panier.hidden_tag() }}
 
-                                        <button
-                                            type="submit"
+                                            <button
+                                                type="submit"
+                                                class="btn-action-produit"
+                                            >
+                                                Ajouter
+                                            </button>
+
+                                        </form>
+
+                                    {% elif produit.nom_statut == "Aux enchères" %}
+
+                                        <a
+                                            href="{{ url_for('produits.miser_produit', id=produit.id_produit) }}"
                                             class="btn-action-produit"
                                         >
-                                            Ajouter
-                                        </button>
+                                            Enchérir
+                                        </a>
 
+                                    {% elif produit.nom_statut == "À échanger" %}
 
-                                    </form>
+                                        <form
+                                            method="GET"
+                                            action="/notification/faire_echange/{{ produit.id_produit }}"
+                                        >
 
+                                            {{ form_panier.hidden_tag() }}
 
-                                {% elif produit.nom_statut == "Aux enchères" %}
+                                            <button
+                                                type="submit"
+                                                class="btn-action-produit"
+                                            >
+                                                Échanger
+                                            </button>
 
+                                        </form>
 
-                                    <a
-                                        href="{{ url_for('produits.miser_produit', id=produit.id_produit) }}"
-                                        class="btn-action-produit"
-                                    >
-                                        Enchérir
-                                    </a>
+                                    {% endif %}
 
-
-                                {% elif produit.nom_statut == "À échanger" %}
-
-                            <form
-                                    method="GET"
-                                    action="/notification/faire_echange/{{ produit.id_produit }}"
-                                >
-
-                                    {{ form_panier.hidden_tag() }}
-
-                                    <button type="submit">
-                                        Échanger
-                                    </button>
-
-                                </form>
-
-                        {% endif %}
-                        {% endif %}
-                         {% endif %}
+                                {% endif %}
 
                             {% endif %}
-
 
 
                             <a
@@ -306,44 +317,32 @@
                                 Détails
                             </a>
 
-
                         </div>
-
 
                     </div>
 
-
                 </div>
-
 
             {% else %}
 
-
                 <p class="aucun-produit">
-
                     Aucun produit disponible
-
                 </p>
 
-
             {% endfor %}
-
 
         </div>
 
 
-
         <nav class="pagination-recherche">
 
-
             <div class="pagination-contenu">
-
 
                 {% if page > 1 %}
 
                     <a
                         class="bouton-pagination"
-                        href="/produits/recherche?mot_cle={{ mot_cle }}&prix_min={{ prix_min if prix_min is not none else '' }}&prix_max={{ prix_max if prix_max is not none else '' }}&tri={{ tri }}&page={{ page - 1 }}"
+                        href="{{ url_for('recherche_produits', mot_cle=mot_cle, prix_min=prix_min, prix_max=prix_max, tri=tri, statut=statut, page=page - 1) }}"
                         title="Page précédente"
                     >
 
@@ -364,20 +363,16 @@
                 {% endif %}
 
 
-
                 <span class="numero-page">
-
                     {{ page }}
-
                 </span>
-
 
 
                 {% if produits|length >= limite %}
 
                     <a
                         class="bouton-pagination"
-                        href="/produits/recherche?mot_cle={{ mot_cle }}&prix_min={{ prix_min if prix_min is not none else '' }}&prix_max={{ prix_max if prix_max is not none else '' }}&tri={{ tri }}&page={{ page + 1 }}"
+                        href="{{ url_for('recherche_produits', mot_cle=mot_cle, prix_min=prix_min, prix_max=prix_max, tri=tri, statut=statut, page=page + 1) }}"
                         title="Page suivante"
                     >
 
@@ -397,17 +392,12 @@
 
                 {% endif %}
 
-
             </div>
-
 
         </nav>
 
-
     </div>
 
-
 </section>
-
 
 {% endblock %}

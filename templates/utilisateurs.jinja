@@ -1,0 +1,58 @@
+{% extends "_modele.jinja" %}
+
+{% block contenu %}
+
+<section class="section-vendeurs page-utilisateurs">
+
+    <div class="cadre-vendeurs">
+
+        <h2>Tous les utilisateurs</h2>
+
+        <div class="vendeurs-populaires">
+
+            {% for vendeur in vendeurs %}
+
+                <a
+                    href="{{ url_for('compte.profil_public', id_utilisateur=vendeur.id_utilisateur) }}"
+                    class="vendeur-card"
+                >
+
+                    <img
+                        src="{{ vendeur.src }}"
+                        alt="{{ vendeur.nom }}"
+                    >
+
+                    <span class="nom-vendeur">
+                        {{ vendeur.nom }}
+                    </span>
+
+                </a>
+
+            {% else %}
+
+                <p>Aucun utilisateur disponible.</p>
+
+            {% endfor %}
+
+        </div>
+
+        <div class="separateur-vendeurs">
+            <span></span>
+        </div>
+
+        <div class="voir-utilisateurs">
+
+            <a
+                href="{{ url_for('index') }}"
+                class="bouton-utilisateurs"
+            >
+                Retour à l'accueil
+            </a>
+
+        </div>
+
+    </div>
+
+</section>
+
+{% endblock %}

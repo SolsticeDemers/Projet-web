@@ -1,6 +1,5 @@
 @use "bootstrap"
 
-
 $bleu: #363229
 $vert: #4FBB9A
 $creme: #E0CD94
@@ -59,6 +58,7 @@ label.required::after
     background: $bleu
     color: $blanc
 
+
 header
     width: 100%
     position: absolute
@@ -74,7 +74,7 @@ header
     min-height: 105px
     padding: 20px 55px
     display: grid
-    grid-template-columns: 250px 1fr 300px
+    grid-template-columns: 250px minmax(0, 1fr) auto
     align-items: center
     gap: 40px
     background: transparent
@@ -93,6 +93,7 @@ header
     object-fit: contain
     transform: scale(1.5)
     transform-origin: left center
+
 
 .page-vintage
     width: 100%
@@ -129,15 +130,7 @@ header
     font-size: 15px
     font-weight: bold
     cursor: pointer
-
-    clip-path: polygon(
-        12% 0%,
-        88% 0%,
-        100% 50%,
-        88% 100%,
-        12% 100%,
-        0% 50%
-    )
+    clip-path: polygon(12% 0%, 88% 0%, 100% 50%, 88% 100%, 12% 100%, 0% 50%)
 
     &:hover
         background: $bleu
@@ -156,15 +149,7 @@ header
     color: $brun
     font-weight: bold
     cursor: pointer
-
-    clip-path: polygon(
-        12% 0%,
-        88% 0%,
-        100% 50%,
-        88% 100%,
-        12% 100%,
-        0% 50%
-    )
+    clip-path: polygon(12% 0%, 88% 0%, 100% 50%, 88% 100%, 12% 100%, 0% 50%)
 
     &:hover
         background: $brun
@@ -183,15 +168,7 @@ header
     color: $noir
     font-weight: bold
     cursor: pointer
-
-    clip-path: polygon(
-        12% 0%,
-        88% 0%,
-        100% 50%,
-        88% 100%,
-        12% 100%,
-        0% 50%
-    )
+    clip-path: polygon(12% 0%, 88% 0%, 100% 50%, 88% 100%, 12% 100%, 0% 50%)
 
     &:hover
         background: $danger
@@ -209,15 +186,7 @@ header
     background: $vert
     color: $noir
     font-weight: bold
-
-    clip-path: polygon(
-        12% 0%,
-        88% 0%,
-        100% 50%,
-        88% 100%,
-        12% 100%,
-        0% 50%
-    )
+    clip-path: polygon(12% 0%, 88% 0%, 100% 50%, 88% 100%, 12% 100%, 0% 50%)
 
     &:hover
         background: $bleu
@@ -254,6 +223,9 @@ header
             border-color: $brun
             box-shadow: 0 0 0 .2rem rgba(128, 78, 55, .15)
 
+        &.is-invalid
+            border-color: $danger
+
 
 .profil-vintage
     width: 100%
@@ -274,6 +246,8 @@ header
 
 .profil-informations
     flex: 1
+    min-width: 0
+    overflow-wrap: anywhere
 
     h3
         margin-bottom: 20px
@@ -295,13 +269,14 @@ header
     max-width: 1250px
     margin: auto
     display: grid
-    grid-template-columns: 1fr 1fr
+    grid-template-columns: repeat(2, minmax(0, 1fr))
     gap: 70px
     align-items: center
 
 
 .details-image-vintage
     width: 100%
+    min-width: 0
     min-height: 550px
 
     img
@@ -311,6 +286,10 @@ header
 
 
 .details-info-vintage
+    width: 100%
+    min-width: 0
+    overflow-wrap: anywhere
+
     h2
         margin-bottom: 5px
         font: 46px Georgia, serif
@@ -335,6 +314,7 @@ header
     margin-bottom: 40px
     line-height: 1.7
     font-size: 17px
+    overflow-wrap: anywhere
 
 
 .panier-total
@@ -342,6 +322,7 @@ header
     display: flex
     justify-content: flex-end
     align-items: center
+    flex-wrap: wrap
     gap: 30px
 
 
@@ -381,6 +362,7 @@ header
     p
         margin: 5px 0
         line-height: 1.5
+        overflow-wrap: anywhere
 
     a
         color: $brun
@@ -391,10 +373,17 @@ header
         &:hover
             color: $bleu
 
+    a.btn-vintage
+        color: $noir
+        text-decoration: none
+
+        &:hover
+            color: $creme
+
 
 .notification-achat
     display: grid
-    grid-template-columns: 55px 1fr
+    grid-template-columns: 55px minmax(0, 1fr)
     min-height: 115px
 
 
@@ -414,6 +403,7 @@ header
     display: flex
     flex-direction: column
     justify-content: center
+    min-width: 0
 
 
 .notification-titre
@@ -429,11 +419,10 @@ header
     color: $brun
 
 
-
-
 .actions-notification
     display: flex
     align-items: center
+    flex-wrap: wrap
     gap: 12px
 
 
@@ -447,6 +436,7 @@ header
     object-fit: cover
     border: 1px solid #ddd
     background: $blanc
+
 
 .page-compte
     width: 100%
@@ -522,14 +512,15 @@ header
     text-decoration: underline
     text-underline-offset: 4px
 
-
     &:hover
         color: #111111
+
 
 .recherche-navigation
     display: flex
     justify-content: center
     align-items: center
+    min-width: 0
 
 
 .bouton-loupe
@@ -600,7 +591,7 @@ header
 
 .section-recherche
     width: 100%
-    padding: 100px 6% 130px
+    padding: 70px 6% 90px
     background: $blanc
     color: $noir
 
@@ -608,8 +599,7 @@ header
 .entete-recherche
     max-width: 1300px
     margin: auto
-    padding-bottom: 90px
-
+    padding-bottom: 60px
 
     h1
         margin: 0 0 45px
@@ -628,9 +618,9 @@ header
     align-items: center
     border-bottom: 2px solid $bleu
 
-
     input
         width: 100%
+        min-width: 0
         padding: 18px 5px
         border: 0
         background: transparent
@@ -638,20 +628,18 @@ header
         font-size: 22px
         outline: none
 
-
         &::placeholder
             color: #777
-
 
     button
         width: 65px
         height: 65px
+        flex-shrink: 0
         border: 0
         background: transparent
         color: $bleu
         font-size: 27px
         cursor: pointer
-
 
         &:hover
             color: $brun
@@ -661,6 +649,7 @@ header
     margin-top: 35px
     display: flex
     align-items: flex-end
+    flex-wrap: wrap
     gap: 20px
 
 
@@ -669,16 +658,16 @@ header
     display: flex
     flex-direction: column
     gap: 8px
-
+    min-width: 0
 
     label
         font-size: 13px
         font-weight: bold
         color: $bleu
 
-
     input,
     select
+        width: 100%
         height: 48px
         padding: 0 15px
         border: 1px solid $bleu
@@ -704,16 +693,7 @@ header
     color: $blanc
     font-weight: bold
     cursor: pointer
-
-    clip-path: polygon(
-        12% 0%,
-        88% 0%,
-        100% 50%,
-        88% 100%,
-        12% 100%,
-        0% 50%
-    )
-
+    clip-path: polygon(12% 0%, 88% 0%, 100% 50%, 88% 100%, 12% 100%, 0% 50%)
 
     &:hover
         background: $creme
@@ -731,7 +711,7 @@ header
 
 
 .pagination-recherche
-    margin-top: 90px
+    margin-top: 60px
 
 
 .pagination-contenu
@@ -751,18 +731,14 @@ header
     color: $bleu
     font-size: 31px
 
-
     .icone-hover
         display: none
-
 
     &:hover
         color: $brun
 
-
         .icone-normal
             display: none
-
 
         .icone-hover
             display: inline-block
@@ -778,24 +754,18 @@ header
     color: $noir
     font-size: 18px
     font-weight: bold
-
-    clip-path: polygon(
-        15% 0%,
-        85% 0%,
-        100% 50%,
-        85% 100%,
-        15% 100%,
-        0% 50%
-    )
+    clip-path: polygon(15% 0%, 85% 0%, 100% 50%, 85% 100%, 15% 100%, 0% 50%)
 
 
 .pagination-desactive
     opacity: .25
     cursor: default
 
+
 .hero-carousel
     width: 100%
     height: 100vh
+    min-height: 650px
 
 
 #carouselExampleControls
@@ -810,7 +780,7 @@ header
 
 .carousel-item
     width: 100%
-    height: 100vh
+    height: 100%
     min-height: 650px
     position: relative
 
@@ -866,29 +836,21 @@ header
     font-size: 15px
     font-weight: bold
     text-transform: uppercase
-    clip-path: polygon(
-        15% 0%,
-        85% 0%,
-        100% 50%,
-        85% 100%,
-        15% 100%,
-        0% 50%
-    )
+    clip-path: polygon(15% 0%, 85% 0%, 100% 50%, 85% 100%, 15% 100%, 0% 50%)
 
     &:hover
         background: $noir
         color: $creme
 
 
+
 .nouveau
     width: 100%
-    min-height: 300px
-    padding: 300px 30px 70px 30px
-
+    min-height: 0
+    padding: 0 20px 20px
     align-items: center
     color: $bleu
     text-align: center
-
 
     h2
         font: 40px Georgia, serif
@@ -897,15 +859,14 @@ header
 
 .separateur-accueil
     width: 100%
-    min-height: 300px
-    padding: 300px 30px 70px 30px
+    min-height: 0
+    padding: 70px 30px
     justify-content: center
     background: $blanc
     display: flex
     align-items: center
     color: $bleu
     text-align: center
-
 
     h2
         margin: 0
@@ -950,7 +911,7 @@ header
 
 .section-produits
     width: 100%
-    padding: 90px 6%
+    padding: 60px 6%
     background: $blanc
     color: $noir
     position: relative
@@ -967,6 +928,8 @@ header
     font: 52px Georgia, serif
     font-weight: bold
     color: $bleu
+
+
 .titre-etoiles-nosproduits
     margin-top: 10px
     font-size: 27px
@@ -974,8 +937,10 @@ header
 
     .e1
         color: $vert
+
     .e2
         color: $brun
+
     .e3
         color: $orange
 
@@ -985,6 +950,7 @@ header
     color: $orange
     font-size: 27px
     letter-spacing: 8px
+
 
 .titre-etoiles
     margin-top: 10px
@@ -997,11 +963,12 @@ header
     max-width: 1300px
     margin: auto
     display: grid
-    grid-template-columns: repeat(3, 1fr)
+    grid-template-columns: repeat(3, minmax(0, 1fr))
     gap: 35px
 
 
 .carte-produit
+    min-width: 0
     background: $blanc
     border-radius: 18px
     overflow: hidden
@@ -1060,6 +1027,8 @@ header
 
 .contenu-produit
     padding: 25px
+    min-width: 0
+    overflow-wrap: anywhere
 
     h3
         min-height: 48px
@@ -1076,6 +1045,7 @@ header
 .actions
     display: flex
     align-items: center
+    flex-wrap: wrap
     gap: 14px
 
     form
@@ -1095,15 +1065,7 @@ header
     font-size: 15px
     font-weight: bold
     cursor: pointer
-
-    clip-path: polygon(
-        12% 0%,
-        88% 0%,
-        100% 50%,
-        88% 100%,
-        12% 100%,
-        0% 50%
-    )
+    clip-path: polygon(12% 0%, 88% 0%, 100% 50%, 88% 100%, 12% 100%, 0% 50%)
 
     &:hover
         background: $creme
@@ -1147,7 +1109,7 @@ header
     width: 100%
     min-height: 550px
     display: grid
-    grid-template-columns: 1fr 1fr
+    grid-template-columns: repeat(2, minmax(0, 1fr))
     background: $bleu
     color: $blanc
     position: relative
@@ -1156,6 +1118,8 @@ header
 
 .vedette-info
     padding: 90px 7%
+    min-width: 0
+    overflow-wrap: anywhere
 
     h2
         font: 50px Georgia, serif
@@ -1171,6 +1135,7 @@ header
 
 .vedette-image
     min-height: 550px
+    min-width: 0
     background: $brun
 
     img
@@ -1180,7 +1145,7 @@ header
 
 
 .voir-plus
-    margin-top: 80px
+    margin-top: 50px
     display: flex
     justify-content: center
     align-items: center
@@ -1190,10 +1155,8 @@ header
     width: 220px
     height: 68px
     margin: 0
-
     background: $creme
     color: $noir
-
     font-weight: bold
 
     &:hover
@@ -1212,129 +1175,107 @@ header
 
 .cadre-vendeurs
     width: 100%
-    min-height: 700px
-
-    padding: 90px 6% 120px
-
+    min-height: 0
+    padding: 60px 6% 70px
     position: relative
-
     display: flex
     flex-direction: column
     align-items: center
-
     background: $blanc
-
     border: 1px solid $noir
-
-    clip-path: polygon(
-        2% 0%,
-        98% 0%,
-        100% 5%,
-        100% 95%,
-        98% 100%,
-        2% 100%,
-        0% 95%,
-        0% 5%
-    )
+    clip-path: polygon(2% 0%, 98% 0%, 100% 5%, 100% 95%, 98% 100%, 2% 100%, 0% 95%, 0% 5%)
 
     h2
-        margin: 0 0 70px
-
+        margin: 0 0 50px
         font: 52px Georgia, serif
         font-weight: bold
-
         text-align: center
-
         color: $noir
 
 
 .vendeurs-populaires
     width: 100%
     max-width: 1100px
-
     display: flex
+    flex-wrap: wrap
     justify-content: center
     align-items: flex-start
-
-    gap: 100px
+    gap: 60px
 
 
 .vendeur-card
     width: 220px
-
+    max-width: 100%
     display: flex
     flex-direction: column
     align-items: center
-
     background: transparent
-
     text-align: center
 
     img
         width: 170px
         height: 170px
-
+        max-width: 100%
         object-fit: cover
-
         border-radius: 50%
+
+    &:hover .nom-vendeur
+        text-decoration: underline
 
 
 .nom-vendeur
     margin-top: 22px
-
     color: $noir
-
     font-size: 20px
     font-weight: bold
-
     text-decoration: none
     text-underline-offset: 6px
+    overflow-wrap: anywhere
+    max-width: 100%
 
     &:hover
         color: $noir
         text-decoration: underline
 
 
+.page-utilisateurs
+    padding: 40px 6%
+
+    .cadre-vendeurs
+        clip-path: none
+
+    .vendeurs-populaires
+        flex-wrap: wrap
+        gap: 60px
+
+
 .separateur-vendeurs
     width: 100%
     max-width: 900px
-
     height: 40px
-
-    margin: 80px auto 40px
-
+    margin: 50px auto 30px
     position: relative
-
     display: flex
     align-items: center
     justify-content: center
 
     &::before
         content: ""
-
         position: absolute
-
         left: 0
         top: 50%
-
         width: 100%
         height: 1px
-
         background: $noir
 
     span
         width: 17px
         height: 17px
-
         position: relative
         z-index: 2
-
         display: block
-
         background: $blanc
-
         border: 1px solid $noir
-
         transform: rotate(45deg)
 
 
@@ -1342,6 +1283,7 @@ header
     display: flex
     justify-content: center
     align-items: center
+    width: 100%
 
 
 .bouton-utilisateurs
@@ -1351,6 +1293,7 @@ header
     align-items: center
     justify-content: center
     width: 285px
+    max-width: 100%
     height: 62px
     background: #000000
     color: #000000
@@ -1380,7 +1323,6 @@ footer.footer
     position: relative
     overflow: hidden
     width: 100%
-    position: relative
     flex-shrink: 0
     margin-top: auto
     padding: 70px 30px 40px
@@ -1399,6 +1341,7 @@ footer.footer
 
     .footer-liens
         display: flex
+        flex-wrap: wrap
         justify-content: center
         gap: 40px
         margin: 35px 0 60px
@@ -1415,6 +1358,7 @@ footer.footer
 
     .footer-reseaux
         display: flex
+        flex-wrap: wrap
         justify-content: center
         align-items: center
         gap: 30px
@@ -1448,6 +1392,7 @@ footer.footer
         right: 5%
 
 
+
 .liste-mes-produits
     display: flex
     flex-direction: column
@@ -1456,12 +1401,13 @@ footer.footer
 
 .carte-mon-produit
     display: grid
-    grid-template-columns: 250px 1fr auto
+    grid-template-columns: 250px minmax(0, 1fr) auto
     align-items: center
-    height: 200px
+    min-height: 200px
+    height: auto
 
     .image-produit
-        height: 100%
+        height: 200px
 
     .actions
         padding: 22px
@@ -1492,7 +1438,7 @@ p
 
 
 .image-actuelle
-    max-width: 300px
+    max-width: 100%
 
 
 .form-conteneur
@@ -1549,6 +1495,7 @@ p
 
 .form-actions
     display: flex
+    flex-wrap: wrap
     justify-content: flex-end
     gap: 10px
     margin-bottom: 3rem
@@ -1567,12 +1514,15 @@ p
 
 .form-apercu-image
     display: block
-    max-width: 300px
+    max-width: min(300px, 100%)
     margin-bottom: .5rem
     border-radius: 8px
     border: 1px solid #ced4da
     padding: .25rem
     background: $blanc
+
+
+
 .page-profil
     background: $blanc
     color: $bleu
@@ -1593,6 +1543,7 @@ p
         border: 2px solid #804E37
 
     .profil-informations
+
         h3
             margin: 0 0 5px
             font: bold 42px Georgia, serif
@@ -1676,7 +1627,7 @@ p
         width: 92%
         margin: auto
         display: grid
-        grid-template-columns: 250px 1fr auto
+        grid-template-columns: 250px minmax(0, 1fr) auto
         align-items: center
         background: $blanc
         box-shadow: none
@@ -1714,6 +1665,7 @@ p
         .actions
             display: flex
             align-items: center
+            flex-wrap: wrap
             gap: 20px
             padding: 20px
 
@@ -1772,6 +1724,7 @@ p
     .aucun-produit
         text-align: center
 
+
 .page-vintage > .titre-page-vintage,
 .page-vintage .titre-page-vintage
     text-align: center
@@ -1789,31 +1742,29 @@ p
 .ligne-panier
     width: 100%
     min-height: 195px
-    height: 195px
+    height: auto
     display: grid
-    grid-template-columns: 220px 1fr 180px
+    grid-template-columns: 220px minmax(0, 1fr) 180px
     align-items: stretch
     background: $blanc
     overflow: hidden
     border-radius: 18px
     box-shadow: 0 7px 20px rgba(0, 0, 0, .10)
 
-
     .image-produit
         width: 220px
-        height: 195px
+        height: 100%
+        min-height: 195px
         margin: 0
         padding: 0
         overflow: hidden
         background: $blanc
         border-radius: 18px 0 0 18px
 
-
         a
             width: 100%
             height: 100%
             display: block
-
 
         img
             width: 100%
@@ -1822,13 +1773,11 @@ p
             object-fit: cover
             object-position: center
 
-
     .contenu-produit
         padding: 25px
         display: flex
         flex-direction: column
         justify-content: center
-
 
         h3
             min-height: 0
@@ -1836,11 +1785,9 @@ p
             font-size: 20px
             color: $noir
 
-
         p
             margin: 0 0 12px
             line-height: 1.5
-
 
         .prix
             margin: 5px 0 0
@@ -1848,17 +1795,14 @@ p
             font-weight: bold
             color: $bleu
 
-
     .actions
         padding: 25px
         display: flex
         align-items: center
         justify-content: center
 
-
         form
             display: block
-
 
         button
             min-width: 135px
@@ -1871,7 +1815,6 @@ p
             cursor: pointer
             clip-path: polygon(12% 0%, 88% 0%, 100% 50%, 88% 100%, 12% 100%, 0% 50%)
 
-
             &:hover
                 background: $danger
                 color: $blanc
@@ -1883,8 +1826,8 @@ p
     display: flex
     align-items: center
     justify-content: flex-end
+    flex-wrap: wrap
     gap: 25px
-
 
     .prix
         margin: 0
@@ -1944,6 +1887,7 @@ p
         outline: 2px solid $bleu
         outline-offset: 3px
 
+
 .affichage_notif
     display: flex
     flex-wrap: wrap
@@ -1953,15 +1897,18 @@ p
     text-align: left
     height: auto
 
+
 .notif-detail,
 #notif_detail
     flex: 1 1 280px
+    min-width: 0
 
     a
         color: $noir
 
         &:hover
             color: $brun
+
 
 .badge-nouvelle
     display: inline-block
@@ -1972,15 +1919,18 @@ p
     padding: 5px 12px
     font-size: 0.8rem
 
+
 .theme-success
     color: #146c43 !important
     background-color: #d1e7dd !important
     border: 1px solid #a3cfbb !important
 
+
 .theme-danger
     color: #842029 !important
     background-color: #f8d7da !important
     border: 1px solid #f1aeb5 !important
+
 
 .connexion a.icone-action
     position: relative
@@ -1997,6 +1947,7 @@ p
     &:hover
         background: transparent
         color: $blanc
+
 
 .badge-compteur
     position: absolute
@@ -2017,6 +1968,7 @@ p
     &:empty
         display: none
 
+
 .lien-profil-public
     color: $brun
     text-decoration: underline
@@ -2024,8 +1976,10 @@ p
     &:hover
         color: $bleu
 
+
 .actions-notification,
 .affichage_notif .actions
+
     .btn-accepter,
     .btn-refuser
         min-width: 130px
@@ -2054,12 +2008,722 @@ p
             background: $danger
             color: $blanc
 
+
 main
     flex: 1
+    min-width: 0
+
+
 
 #f_echange
-    input 
+
+    input
         width: 355px
+        max-width: 100%
+
+    select
+        max-width: 100%
 
     label
-        margin-left: 3px   
+        margin-left: 3px
+
+
+
+@media (max-width: 1200px)
+
+    .navigation
+        padding: 20px 30px
+        grid-template-columns: 200px minmax(0, 1fr) auto
+        gap: 25px
+
+    .logo img
+        width: 180px
+        transform: none
+
+    .connecter
+        gap: 15px
+
+    .grille-produits
+        gap: 25px
+
+    .contenu-produit
+        padding: 20px
+
+    .actions
+        gap: 10px
+
+    .vendeurs-populaires
+        gap: 40px
+
+    .details-produit-vintage
+        gap: 35px
+
+    .filtres-recherche
+        flex-wrap: wrap
+        gap: 15px
+
+    .filtre-prix
+        flex: 1 1 140px
+
+    .filtre-tri
+        flex: 1 1 180px
+
+    .bouton-filtrer
+        min-width: 150px
+
+    .carousel-contenu
+
+        h1
+            font-size: 60px
+
+    footer.footer
+
+        .footer-etoile
+            display: none
+
+
+@media (max-width: 1000px)
+
+    .navigation
+        grid-template-columns: minmax(0, 1fr) auto
+        padding: 20px 30px
+        gap: 20px
+
+    .connexion
+        grid-column: 1 / -1
+        width: 100%
+        text-align: center
+
+    .connecter
+        justify-content: center
+        flex-wrap: wrap
+        gap: 15px
+
+    .grille-produits
+        grid-template-columns: repeat(2, minmax(0, 1fr))
+        gap: 25px
+
+    .titre-section h2
+        font-size: 44px
+
+    .carousel-contenu
+
+        h1
+            font-size: 50px
+
+        p
+            font-size: 18px
+
+    .section-produits
+        padding: 50px 5%
+
+    .details-produit-vintage
+        gap: 30px
+
+    .details-info-vintage
+
+        h2
+            font-size: 36px
+
+    .details-image-vintage
+        min-height: 450px
+
+        img
+            height: 450px
+
+    .cadre-vendeurs
+        padding: 60px 5%
+
+        h2
+            font-size: 42px
+
+    .vendeur-card
+        width: 180px
+
+        img
+            width: 150px
+            height: 150px
+
+    .nom-vendeur
+        font-size: 18px
+
+    .notification-vintage
+        flex-wrap: wrap
+
+    .actions-notification
+        flex-wrap: wrap
+
+    .page-profil
+
+        .carte-mon-produit
+            width: 100%
+            grid-template-columns: 200px minmax(0, 1fr)
+
+            .actions
+                grid-column: 1 / -1
+                justify-content: flex-end
+                padding: 10px 20px 20px
+
+    .ligne-panier
+        grid-template-columns: 180px minmax(0, 1fr) 160px
+
+        .image-produit
+            width: 180px
+
+        .contenu-produit
+            padding: 20px
+
+        .actions
+            padding: 15px
+
+    .panier-total
+        flex-wrap: wrap
+
+
+@media (max-width: 850px)
+
+    .produit-vedette
+        grid-template-columns: minmax(0, 1fr)
+
+    .vedette-info
+        padding: 50px 6%
+
+        h2
+            font-size: 42px
+
+    .vedette-image
+        height: 450px
+        min-height: 0
+
+    .details-produit-vintage
+        grid-template-columns: minmax(0, 1fr)
+
+    .details-image-vintage
+        width: 100%
+        min-height: 0
+
+        img
+            height: 450px
+
+    .details-info-vintage
+        width: 100%
+
+    .ligne-panier
+        height: auto
+        grid-template-columns: 180px minmax(0, 1fr)
+
+        .actions
+            grid-column: 1 / -1
+            justify-content: flex-end
+
+    .carte-mon-produit
+        height: auto
+        grid-template-columns: 180px minmax(0, 1fr)
+
+        .actions
+            grid-column: 1 / -1
+
+    .profil-vintage
+        flex-wrap: wrap
+        justify-content: center
+        gap: 30px
+
+    .profil-actions
+        width: 100%
+
+    .page-profil
+
+        .profil-actions
+            width: auto
+            grid-template-columns: repeat(2, 220px)
+
+    .notification-section
+
+        h2
+            font-size: 32px
+
+
+
+@media (max-width: 700px)
+
+    .header-transparent
+        position: relative
+        background: $bleu
+
+    .header-normal
+        position: relative
+
+    .navigation
+        min-height: 0
+        padding: 15px
+        gap: 15px
+
+    .logo img
+        width: 150px
+        max-width: 100%
+        transform: none
+
+    .bouton-loupe
+        font-size: 24px
+
+    .connexion
+        text-align: center
+
+        a
+            padding: 10px 15px
+            font-size: 13px
+
+    .connecter
+        justify-content: center
+        flex-wrap: wrap
+        gap: 15px
+
+    .btn_deconnection
+        min-width: 0
+        max-width: 100%
+
+    .hero-carousel
+        height: 75vh
+        min-height: 460px
+
+    .carousel-item
+        height: 100%
+        min-height: 0
+
+    .carousel-contenu
+        width: 80%
+
+        h1
+            margin-bottom: 20px
+            font-size: 36px
+
+        p
+            font-size: 16px
+            margin-bottom: 25px
+
+    .bouton-hexagone
+        width: 170px
+        height: 55px
+        font-size: 13px
+
+    .separateur-accueil
+        padding: 40px 20px
+        min-height: 0
+
+        h2
+            font-size: 28px
+
+    .nouveau
+        min-height: 0
+        padding: 0 10px 10px
+
+        h2
+            font-size: 30px
+
+    .section-video
+        height: 60vh
+        min-height: 350px
+
+    .video-contenu
+        right: 20px
+        bottom: 25px
+
+    .bouton-panier-video
+        width: 190px
+
+    .section-produits
+        padding: 45px 20px
+
+    .titre-section
+        margin-bottom: 30px
+
+        h2
+            font-size: 32px
+
+    .titre-etoiles,
+    .titre-etoiles-enchere,
+    .titre-etoiles-nosproduits
+        font-size: 22px
+
+    .grille-produits
+        grid-template-columns: minmax(0, 1fr)
+        gap: 25px
+
+    .image-produit
+        height: 280px
+
+    .contenu-produit
+        padding: 20px
+
+        h3
+            min-height: 0
+
+    .actions
+        justify-content: center
+        flex-wrap: wrap
+        gap: 12px
+
+    .btn-action-produit
+        min-width: 115px
+        padding: 0 20px
+        font-size: 14px
+
+    .btn-details-produit
+        min-width: 100px
+        padding: 0 18px
+        font-size: 13px
+
+    .produit-vedette
+        min-height: 0
+        grid-template-columns: minmax(0, 1fr)
+
+    .vedette-info
+        padding: 40px 20px
+
+        h2
+            font-size: 32px
+
+        .prix
+            font-size: 27px
+
+    .vedette-image
+        height: 350px
+        min-height: 0
+
+    .voir-plus
+        margin-top: 40px
+
+    .section-vendeurs
+        padding: 15px
+
+    .cadre-vendeurs
+        min-height: 0
+        padding: 40px 15px
+
+        h2
+            margin-bottom: 35px
+            font-size: 32px
+
+    .vendeurs-populaires
+        flex-wrap: wrap
+        gap: 30px 15px
+
+    .vendeur-card
+        width: 130px
+
+        img
+            width: 110px
+            height: 110px
+
+    .nom-vendeur
+        margin-top: 15px
+        font-size: 16px
+
+    .page-utilisateurs
+
+        .vendeurs-populaires
+            gap: 30px 15px
+
+    .separateur-vendeurs
+        margin: 35px auto 25px
+
+    .bouton-utilisateurs
+        width: 100%
+        max-width: 285px
+        height: 55px
+        font-size: 12px
+
+    .page-vintage
+        min-height: 0
+        padding: 30px 15px 60px
+
+    .titre-page-vintage
+        font-size: 32px
+
+    .sous-titre-vintage
+        font-size: 25px
+
+    .page-vintage > .titre-page-vintage,
+    .page-vintage .titre-page-vintage
+        margin: 20px auto 35px
+
+    .details-produit-vintage
+        grid-template-columns: minmax(0, 1fr)
+        gap: 25px
+
+    .details-image-vintage
+        min-height: 0
+
+        img
+            height: 350px
+
+    .details-info-vintage
+
+        h2
+            font-size: 32px
+
+    .details-prix
+        font-size: 25px
+
+    .details-description
+        font-size: 16px
+
+    .page-profil
+
+        .profil-entete
+            grid-template-columns: minmax(0, 1fr)
+            justify-items: center
+            gap: 25px
+            margin: 30px auto 40px
+            text-align: center
+
+        .profil-avatar
+            width: 150px
+            height: 150px
+
+        .profil-informations
+
+            h3
+                font-size: 30px
+
+        .profil-actions
+            width: 100%
+            max-width: 320px
+            grid-template-columns: minmax(0, 1fr)
+            gap: 12px
+
+        .titre-mes-produits
+            margin: 40px 0
+            font-size: 32px
+
+        .carte-mon-produit
+            width: 100%
+            height: auto
+            grid-template-columns: minmax(0, 1fr)
+
+            .image-produit
+                width: 100%
+                height: 260px
+
+            .actions
+                justify-content: center
+
+    .profil-vintage
+        padding: 25px 15px
+        flex-direction: column
+        text-align: center
+        gap: 25px
+
+    .profil-informations
+        width: 100%
+
+    .profil-actions
+        width: 100%
+
+    .carte-mon-produit
+        width: 100%
+        height: auto
+        grid-template-columns: minmax(0, 1fr)
+
+        .image-produit
+            width: 100%
+            height: 260px
+
+    .ligne-panier
+        width: 100%
+        height: auto
+        grid-template-columns: minmax(0, 1fr)
+
+        .image-produit
+            width: 100%
+            height: 260px
+            min-height: 0
+            border-radius: 18px 18px 0 0
+
+        .contenu-produit
+            padding: 20px
+
+        .actions
+            padding: 10px 20px 20px
+            justify-content: center
+
+    .panier-total
+        flex-direction: column
+        align-items: center
+        justify-content: center
+        gap: 20px
+
+    .section-recherche
+        padding: 40px 20px 60px
+
+    .entete-recherche
+        padding-bottom: 40px
+
+        h1
+            margin-bottom: 25px
+            font-size: 36px
+
+    .barre-recherche-page
+
+        input
+            font-size: 16px
+
+        button
+            width: 45px
+            height: 45px
+            font-size: 23px
+
+    .filtres-recherche
+        flex-direction: column
+        align-items: stretch
+        gap: 15px
+
+    .filtre-prix,
+    .filtre-tri
+        width: 100%
+        flex: 0 0 auto
+
+        input,
+        select
+            width: 100%
+
+    .bouton-filtrer
+        width: 100%
+        max-width: 250px
+        margin: 10px auto 0
+
+    .pagination-recherche
+        margin-top: 45px
+
+    .notification-section
+        margin: 35px auto
+
+        h2
+            font-size: 28px
+
+    .notification-vintage
+        padding: 20px
+        flex-direction: column
+        align-items: stretch
+        gap: 15px
+
+    .notif-detail,
+    #notif_detail
+        width: 100%
+        flex: 0 1 auto
+
+    .notification-achat
+        grid-template-columns: minmax(0, 1fr)
+
+    .actions-notification
+        width: 100%
+        justify-content: center
+        flex-wrap: wrap
+
+    .form-conteneur
+        margin-top: 2rem
+
+    .form-actions
+        justify-content: center
+
+    .page-compte
+        min-height: 0
+        padding: 35px 15px 60px
+
+    #f_echange
+
+        input,
+        select
+            max-width: 100%
+
+    footer.footer
+        padding: 45px 20px 30px
+
+        h2
+            font-size: 30px
+
+        .footer-description
+            font-size: 15px
+
+        .footer-liens
+            flex-direction: column
+            gap: 20px
+            margin: 30px 0
+
+        .footer-reseaux
+            gap: 25px
+
+        .footer-etoile
+            display: none
+
+
+
+@media (max-width: 380px)
+
+    .navigation
+        padding: 12px
+        gap: 12px
+
+    .logo img
+        width: 130px
+
+    .connecter
+        gap: 10px
+
+    .carousel-contenu
+
+        h1
+            font-size: 29px
+
+        p
+            font-size: 14px
+
+    .section-produits
+        padding: 35px 12px
+
+    .titre-section h2
+        font-size: 28px
+
+    .image-produit
+        height: 240px
+
+    .contenu-produit
+        padding: 15px
+
+    .vendeur-card
+        width: 110px
+
+        img
+            width: 90px
+            height: 90px
+
+    .nom-vendeur
+        font-size: 14px
+
+    .details-image-vintage
+
+        img
+            height: 280px
+
+    .actions
+        gap: 8px
+
+    .btn-action-produit
+        min-width: 105px
+        padding: 0 15px
+
+    .btn-details-produit
+        min-width: 90px
+        padding: 0 15px
+
+    .notification-vintage
+        padding: 15px
+
+    .actions-notification
+
+        .btn-accepter,
+        .btn-refuser
+            min-width: 115px
+
+    .pagination-contenu
+        gap: 15px

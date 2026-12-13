@@ -166,14 +166,16 @@
 
         {% for produit in nouveaux_produits %}
 
-
             <div class="carte-produit">
 
                 <div class="image-produit">
 
                     {% if produit.src %}
 
-                        <a href="/produits/{{ produit.id_produit }}" class="d-block w-100 h-100">
+                        <a
+                            href="/produits/{{ produit.id_produit }}"
+                            class="d-block w-100 h-100"
+                        >
 
                             <img
                                 src="{{ produit.src }}"
@@ -185,15 +187,21 @@
                     {% endif %}
 
                     <span class="badge-statut
+
                         {% if produit.nom_statut == 'En vente' %}
                             badge-vente
+
                         {% elif produit.nom_statut == 'Aux enchères' %}
                             badge-enchere
+
                         {% elif produit.nom_statut == 'À échanger' %}
                             badge-echange
+
                         {% endif %}
                     ">
+
                         {{ produit.nom_statut }}
+
                     </span>
 
                 </div>
@@ -210,51 +218,65 @@
 
                     <div class="actions">
 
-                    {% if "id_utilisateur" in session %}
-                    {% if session['id_utilisateur'] != produit.id_vendeur %}
+                        {% if "id_utilisateur" in session %}
 
-                            {% if produit.nom_statut == 'En vente' %}
+                            {% if session['id_utilisateur'] != produit.id_vendeur %}
 
-                                <form method="POST" action="/panier/ajouter/{{ produit.id_produit }}">
+                                {% if produit.nom_statut == 'En vente' %}
 
-                                    {{ form_panier.hidden_tag() }}
+                                    <form
+                                        method="POST"
+                                        action="/panier/ajouter/{{ produit.id_produit }}"
+                                    >
 
-                                    <button type="submit" class="btn-action-produit">
-                                        Ajouter
-                                    </button>
+                                        {{ form_panier.hidden_tag() }}
 
-                                </form>
+                                        <button
+                                            type="submit"
+                                            class="btn-action-produit"
+                                        >
+                                            Ajouter
+                                        </button>
 
-                            {% elif produit.nom_statut == 'Aux enchères' %}
+                                    </form>
 
-                                <a
-                                    href="{{ url_for('produits.miser_produit', id=produit.id_produit) }}"
-                                    class="btn-action-produit"
-                                >
-                                    Enchérir
-                                </a>
+                                {% elif produit.nom_statut == 'Aux enchères' %}
 
-                            {% elif produit.nom_statut == 'À échanger' %}
+                                    <a
+                                        href="{{ url_for('produits.miser_produit', id=produit.id_produit) }}"
+                                        class="btn-action-produit"
+                                    >
+                                        Enchérir
+                                    </a>
 
-                    <form method="GET" action="/notification/faire_echange/{{ produit.id_produit }}">
+                                {% elif produit.nom_statut == 'À échanger' %}
 
-                        {{ form_panier.hidden_tag() }}
+                                    <form
+                                        method="GET"
+                                        action="/notification/faire_echange/{{ produit.id_produit }}"
+                                    >
 
-                        <button type="submit">
-                            Échanger
-                        </button>
+                                        {{ form_panier.hidden_tag() }}
 
-                    </form>
+                                        <button
+                                            type="submit"
+                                            class="btn-action-produit"
+                                        >
+                                            Échanger
+                                        </button>
 
-                    {% endif %}
+                                    </form>
 
-
+                                {% endif %}
 
                             {% endif %}
 
                         {% endif %}
 
-                        <a href="/produits/{{ produit.id_produit }}" class="btn-details-produit">
+                        <a
+                            href="/produits/{{ produit.id_produit }}"
+                            class="btn-details-produit"
+                        >
                             Détails
                         </a>
 
@@ -271,7 +293,7 @@
 </section>
 
 
-<section class="section-produits nouveau" id="futures-encheres">
+<section class="section-produits" id="futures-encheres">
 
     <div class="titre-section nouveau">
 
@@ -299,7 +321,10 @@
 
                     {% if produit.src %}
 
-                        <a href="/produits/{{ produit.id_produit }}" class="d-block w-100 h-100">
+                        <a
+                            href="/produits/{{ produit.id_produit }}"
+                            class="d-block w-100 h-100"
+                        >
 
                             <img
                                 src="{{ produit.src }}"
@@ -311,15 +336,21 @@
                     {% endif %}
 
                     <span class="badge-statut
+
                         {% if produit.nom_statut == 'En vente' %}
                             badge-vente
+
                         {% elif produit.nom_statut == 'Aux enchères' %}
                             badge-enchere
+
                         {% elif produit.nom_statut == 'À échanger' %}
                             badge-echange
+
                         {% endif %}
                     ">
+
                         {{ produit.nom_statut }}
+
                     </span>
 
                 </div>
@@ -336,56 +367,73 @@
 
                     <div class="actions">
 
-                    {% if "id_utilisateur" in session %}
-                    {% if session['id_utilisateur'] != produit.id_vendeur %}
-                    {% if produit.nom_statut == 'En vente' %}
+                        {% if "id_utilisateur" in session %}
 
-                                <form method="POST" action="/panier/ajouter/{{ produit.id_produit }}">
+                            {% if session['id_utilisateur'] != produit.id_vendeur %}
 
-                                    {{ form_panier.hidden_tag() }}
+                                {% if produit.nom_statut == 'En vente' %}
 
-                                    <button type="submit" class="btn-action-produit">
-                                        Ajouter
-                                    </button>
+                                    <form
+                                        method="POST"
+                                        action="/panier/ajouter/{{ produit.id_produit }}"
+                                    >
 
-                                </form>
+                                        {{ form_panier.hidden_tag() }}
 
-                            {% elif produit.nom_statut == 'Aux enchères' %}
+                                        <button
+                                            type="submit"
+                                            class="btn-action-produit"
+                                        >
+                                            Ajouter
+                                        </button>
 
-                                <a
-                                    href="{{ url_for('produits.miser_produit', id=produit.id_produit) }}"
-                                    class="btn-action-produit"
-                                >
-                                    Enchérir
-                                </a>
+                                    </form>
 
-                    {% elif produit.nom_statut == 'À échanger' %}
-                    <form method="GET" action="/notification/faire_echange/{{ produit.id_produit }}">
+                                {% elif produit.nom_statut == 'Aux enchères' %}
 
-                        {{ form_panier.hidden_tag() }}
+                                    <a
+                                        href="{{ url_for('produits.miser_produit', id=produit.id_produit) }}"
+                                        class="btn-action-produit"
+                                    >
+                                        Enchérir
+                                    </a>
 
-                        <button type="submit">
-                            Échanger
-                        </button>
+                                {% elif produit.nom_statut == 'À échanger' %}
 
-                    </form>
+                                    <form
+                                        method="GET"
+                                        action="/notification/faire_echange/{{ produit.id_produit }}"
+                                    >
 
-                    {% endif %}
-                    {% endif %}
+                                        {{ form_panier.hidden_tag() }}
+
+                                        <button
+                                            type="submit"
+                                            class="btn-action-produit"
+                                        >
+                                            Échanger
+                                        </button>
+
+                                    </form>
+
+                                {% endif %}
+
+                            {% endif %}
 
                         {% endif %}
 
-                        <a href="/produits/{{ produit.id_produit }}" class="btn-details-produit">
+                        <a
+                            href="/produits/{{ produit.id_produit }}"
+                            class="btn-details-produit"
+                        >
                             Détails
                         </a>
 
                     </div>
 
+                </div>
 
             </div>
-
-
-        </div>
 
         {% endfor %}
 
@@ -401,15 +449,21 @@
         <div class="vedette-info">
 
             <span class="badge-statut
+
                 {% if produit_du_jour.nom_statut == 'En vente' %}
                     badge-vente
+
                 {% elif produit_du_jour.nom_statut == 'Aux enchères' %}
                     badge-enchere
+
                 {% elif produit_du_jour.nom_statut == 'À échanger' %}
                     badge-echange
+
                 {% endif %}
             ">
+
                 {{ produit_du_jour.nom_statut }}
+
             </span>
 
             <h2>
@@ -426,46 +480,65 @@
 
             <div class="actions">
 
-            {% if "id_utilisateur" in session %}
-            {% if session['id_utilisateur'] != produit_du_jour.id_vendeur %}
-            {% if produit_du_jour.nom_statut == "En vente" %}
+                {% if "id_utilisateur" in session %}
 
-                        <form method="POST" action="/panier/ajouter/{{ produit_du_jour.id_produit }}">
+                    {% if session['id_utilisateur'] != produit_du_jour.id_vendeur %}
 
-                            {{ form_panier.hidden_tag() }}
+                        {% if produit_du_jour.nom_statut == 'En vente' %}
 
-                            <button type="submit" class="btn-action-produit">
-                                Ajouter
-                            </button>
+                            <form
+                                method="POST"
+                                action="/panier/ajouter/{{ produit_du_jour.id_produit }}"
+                            >
 
-                        </form>
+                                {{ form_panier.hidden_tag() }}
 
-                    {% elif produit_du_jour.nom_statut == 'Aux enchères' %}
+                                <button
+                                    type="submit"
+                                    class="btn-action-produit"
+                                >
+                                    Ajouter
+                                </button>
 
-                        <a
-                            href="{{ url_for('produits.miser_produit', id=produit_du_jour.id_produit) }}"
-                            class="btn-action-produit"
-                        >
-                            Enchérir
-                        </a>
+                            </form>
 
-            {% elif produit_du_jour.nom_statut == "À échanger" %}
-            <form method="GET" action="/notification/faire_echange/{{ produit_du_jour.id_produit }}">
+                        {% elif produit_du_jour.nom_statut == 'Aux enchères' %}
 
-                {{ form_panier.hidden_tag() }}
+                            <a
+                                href="{{ url_for('produits.miser_produit', id=produit_du_jour.id_produit) }}"
+                                class="btn-action-produit"
+                            >
+                                Enchérir
+                            </a>
 
-                <button type="submit">
-                    Échanger
-                </button>
+                        {% elif produit_du_jour.nom_statut == 'À échanger' %}
 
-            </form>
+                            <form
+                                method="GET"
+                                action="/notification/faire_echange/{{ produit_du_jour.id_produit }}"
+                            >
 
-            {% endif %}
-            {% endif %}
+                                {{ form_panier.hidden_tag() }}
+
+                                <button
+                                    type="submit"
+                                    class="btn-action-produit"
+                                >
+                                    Échanger
+                                </button>
+
+                            </form>
+
+                        {% endif %}
+
+                    {% endif %}
 
                 {% endif %}
 
-                <a href="/produits/{{ produit_du_jour.id_produit }}" class="btn-details-produit">
+                <a
+                    href="/produits/{{ produit_du_jour.id_produit }}"
+                    class="btn-details-produit"
+                >
                     Détails
                 </a>
 
@@ -477,7 +550,10 @@
 
             {% if produit_du_jour.src %}
 
-                <a href="/produits/{{ produit_du_jour.id_produit }}" class="d-block w-100 h-100">
+                <a
+                    href="/produits/{{ produit_du_jour.id_produit }}"
+                    class="d-block w-100 h-100"
+                >
 
                     <img
                         src="{{ produit_du_jour.src }}"
@@ -517,14 +593,16 @@
 
         {% for produit in produits_aleatoires %}
 
-
             <div class="carte-produit">
 
                 <div class="image-produit">
 
                     {% if produit.src %}
 
-                        <a href="/produits/{{ produit.id_produit }}" class="d-block w-100 h-100">
+                        <a
+                            href="/produits/{{ produit.id_produit }}"
+                            class="d-block w-100 h-100"
+                        >
 
                             <img
                                 src="{{ produit.src }}"
@@ -536,15 +614,21 @@
                     {% endif %}
 
                     <span class="badge-statut
+
                         {% if produit.nom_statut == 'En vente' %}
                             badge-vente
+
                         {% elif produit.nom_statut == 'Aux enchères' %}
                             badge-enchere
+
                         {% elif produit.nom_statut == 'À échanger' %}
                             badge-echange
+
                         {% endif %}
                     ">
+
                         {{ produit.nom_statut }}
+
                     </span>
 
                 </div>
@@ -561,47 +645,65 @@
 
                     <div class="actions">
 
-                    {% if "id_utilisateur" in session %}
-                    {% if session['id_utilisateur'] != produit.id_vendeur %}
-                    {% if produit.nom_statut == 'En vente' %}
+                        {% if "id_utilisateur" in session %}
 
-                                <form method="POST" action="/panier/ajouter/{{ produit.id_produit }}">
+                            {% if session['id_utilisateur'] != produit.id_vendeur %}
 
-                                    {{ form_panier.hidden_tag() }}
+                                {% if produit.nom_statut == 'En vente' %}
 
-                                    <button type="submit" class="btn-action-produit">
-                                        Ajouter
-                                    </button>
+                                    <form
+                                        method="POST"
+                                        action="/panier/ajouter/{{ produit.id_produit }}"
+                                    >
 
-                                </form>
+                                        {{ form_panier.hidden_tag() }}
 
-                            {% elif produit.nom_statut == 'Aux enchères' %}
+                                        <button
+                                            type="submit"
+                                            class="btn-action-produit"
+                                        >
+                                            Ajouter
+                                        </button>
 
-                                <a
-                                    href="{{ url_for('produits.miser_produit', id=produit.id_produit) }}"
-                                    class="btn-action-produit"
-                                >
-                                    Enchérir
-                                </a>
+                                    </form>
 
-                            {% elif produit.nom_statut == 'À échanger' %}
+                                {% elif produit.nom_statut == 'Aux enchères' %}
 
-                    <form method="GET" action="/notification/faire_echange/{{ produit.id_produit }}">
+                                    <a
+                                        href="{{ url_for('produits.miser_produit', id=produit.id_produit) }}"
+                                        class="btn-action-produit"
+                                    >
+                                        Enchérir
+                                    </a>
 
-                        {{ form_panier.hidden_tag() }}
+                                {% elif produit.nom_statut == 'À échanger' %}
 
-                        <button type="submit">
-                            Échanger
-                        </button>
+                                    <form
+                                        method="GET"
+                                        action="/notification/faire_echange/{{ produit.id_produit }}"
+                                    >
 
-                    </form>
+                                        {{ form_panier.hidden_tag() }}
 
-                    {% endif %}
-                    {% endif %}
+                                        <button
+                                            type="submit"
+                                            class="btn-action-produit"
+                                        >
+                                            Échanger
+                                        </button>
+
+                                    </form>
+
+                                {% endif %}
+
+                            {% endif %}
 
                         {% endif %}
 
-                        <a href="/produits/{{ produit.id_produit }}" class="btn-details-produit">
+                        <a
+                            href="/produits/{{ produit.id_produit }}"
+                            class="btn-details-produit"
+                        >
                             Détails
                         </a>
 
@@ -609,9 +711,7 @@
 
                 </div>
 
-
-        </div>
-
+            </div>
 
         {% endfor %}
 
@@ -675,7 +775,10 @@
 
         <div class="voir-utilisateurs">
 
-            <a href="#" class="bouton-utilisateurs">
+            <a
+                href="{{ url_for('compte.utilisateurs') }}"
+                class="bouton-utilisateurs"
+            >
                 Voir tous les utilisateurs
             </a>
 
