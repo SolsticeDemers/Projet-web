@@ -73,10 +73,16 @@
 
                             {{ form.mdp_actuel.label(class="form-label") }}
 
-                            {{ form.mdp_actuel(
-                            class="form-control",
-                            autocomplete="current-password"
-                            ) }}
+                            <div class="input-group">
+                                {{ form.mdp_actuel(
+                                class="form-control",
+                                autocomplete="current-password"
+                                ) }}
+                                <button type="button" class="btn btn-outline-secondary bouton-oeil"
+                                    data-cible="{{ form.mdp_actuel.id }}" aria-label="Afficher le mot de passe">
+                                    <i class="bi bi-eye"></i>
+                                </button>
+                            </div>
 
 
                             {% for erreur in form.mdp_actuel.errors %}
@@ -94,10 +100,16 @@
 
                             {{ form.mdp1.label(class="form-label") }}
 
-                            {{ form.mdp1(
-                            class="form-control",
-                            autocomplete="new-password"
-                            ) }}
+                            <div class="input-group">
+                                {{ form.mdp1(
+                                class="form-control",
+                                autocomplete="new-password"
+                                ) }}
+                                <button type="button" class="btn btn-outline-secondary bouton-oeil"
+                                    data-cible="{{ form.mdp1.id }}" aria-label="Afficher le mot de passe">
+                                    <i class="bi bi-eye"></i>
+                                </button>
+                            </div>
 
 
                             {% for erreur in form.mdp1.errors %}
@@ -115,10 +127,16 @@
 
                             {{ form.mdp2.label(class="form-label") }}
 
-                            {{ form.mdp2(
-                            class="form-control",
-                            autocomplete="new-password"
-                            ) }}
+                            <div class="input-group">
+                                {{ form.mdp2(
+                                class="form-control",
+                                autocomplete="new-password"
+                                ) }}
+                                <button type="button" class="btn btn-outline-secondary bouton-oeil"
+                                    data-cible="{{ form.mdp2.id }}" aria-label="Afficher le mot de passe">
+                                    <i class="bi bi-eye"></i>
+                                </button>
+                            </div>
 
 
                             {% for erreur in form.mdp2.errors %}
@@ -188,5 +206,6 @@
 
 
 <script src="{{ url_for('static', filename='js/apercu_image.js') }}"></script>
+<script src="{{ url_for('static', filename='js/voir_mdp.js') }}"></script>
 
 {% endblock %}

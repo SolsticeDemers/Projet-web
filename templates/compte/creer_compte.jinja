@@ -78,12 +78,18 @@
                             Mot de passe :
                         </label>
 
-                        <input type="password" name="mdp1" id="mdp1"
-                            class="form-control {{ classe_mdp1 | default('') }}">
+                        <div class="input-group">
+                            <input type="password" name="mdp1" id="mdp1"
+                                class="form-control {{ classe_mdp1 | default('') }}">
+                            <button type="button" class="btn btn-outline-secondary bouton-oeil" data-cible="mdp1"
+                                aria-label="Afficher le mot de passe">
+                                <i class="bi bi-eye"></i>
+                            </button>
 
-                        <p class="invalid-feedback" id="erreur_mdp1">
-                            Veuillez insérer un mot de passe.
-                        </p>
+                            <p class="invalid-feedback" id="erreur_mdp1">
+                                Veuillez insérer un mot de passe.
+                            </p>
+                        </div>
 
                     </div>
 
@@ -93,22 +99,28 @@
                             Valider le mot de passe :
                         </label>
 
-                        <input type="password" name="mdp2" id="mdp2"
-                            class="form-control {{ classe_mdp2 | default('') }}">
+                        <div class="input-group">
+                            <input type="password" name="mdp2" id="mdp2"
+                                class="form-control {{ classe_mdp2 | default('') }}">
+                            <button type="button" class="btn btn-outline-secondary bouton-oeil" data-cible="mdp2"
+                                aria-label="Afficher le mot de passe">
+                                <i class="bi bi-eye"></i>
+                            </button>
 
-                        {% if num_mdp_erreur == 1 %}
+                            {% if num_mdp_erreur == 1 %}
 
-                        <p class="invalid-feedback" id="erreur_mdp2">
-                            Veuillez réinsérer votre mot de passe.
-                        </p>
+                            <p class="invalid-feedback" id="erreur_mdp2">
+                                Veuillez réinsérer votre mot de passe.
+                            </p>
 
-                        {% elif num_mdp_erreur == 2 %}
+                            {% elif num_mdp_erreur == 2 %}
 
-                        <p class="invalid-feedback" id="erreur_mdp2">
-                            Les deux mots de passe ne sont pas identiques. Veuillez réinsérer votre mot de passe.
-                        </p>
+                            <p class="invalid-feedback" id="erreur_mdp2">
+                                Les deux mots de passe ne sont pas identiques. Veuillez réinsérer votre mot de passe.
+                            </p>
 
-                        {% endif %}
+                            {% endif %}
+                        </div>
 
                     </div>
 
@@ -168,5 +180,6 @@
 </div>
 
 <script src="{{ url_for('static', filename='js/apercu_image.js') }}"></script>
+<script src="{{ url_for('static', filename='js/voir_mdp.js') }}"></script>
 
 {% endblock %}
