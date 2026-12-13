@@ -1,6 +1,7 @@
 from flask_wtf import FlaskForm
 from flask_wtf.file import FileField, FileAllowed
 from datetime import date
+from decimal import Decimal
 from wtforms import DateField, StringField, TextAreaField, DecimalField, PasswordField
 from wtforms import RadioField, SubmitField
 from wtforms.validators import DataRequired, InputRequired, Optional, NumberRange, Length, ValidationError
@@ -22,9 +23,17 @@ class AjouterProduitForm(FlaskForm):
         "Prix",
         validators=[
             InputRequired(message="Le prix est obligatoire."),
-            NumberRange(min=0, message="Le prix ne peut pas être négatif.")
+            NumberRange(
+                min=0,
+                max=99999999.99,
+                message="Le prix doit être entre 0 et 99 999 999,99 $."
+            )
         ]
     )
+    def validate_prix(self, champ):
+        if champ.data is not None and champ.data != champ.data.quantize(Decimal("0.01")):
+            raise ValidationError("Le prix ne peut avoir que 2 décimales maximum.")
+
     id_statut = RadioField(
         "Statut",
         coerce=int,

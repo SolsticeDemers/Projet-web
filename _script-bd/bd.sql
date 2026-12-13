@@ -7,7 +7,7 @@
 -- Généré le : mer. 25 nov. 2026 à 04:36
 -- Version du serveur : 8.4.7
 -- Version de PHP : 8.3.28
-
+git
 SET SQL_MODE = "NO_AUTO_VALUE_ON_ZERO";
 START TRANSACTION;
 SET time_zone = "+00:00";
@@ -21,6 +21,9 @@ SET time_zone = "+00:00";
 --
 -- Base de données : `vintagemarket`
 --
+
+CREATE DATABASE IF NOT EXISTS `vintagemarket` DEFAULT CHARACTER SET utf8mb4 COLLATE utf8mb4_general_ci;
+USE `vintagemarket`;
 
 -- Suppression des tables dependantes avant les tables parentes.
 

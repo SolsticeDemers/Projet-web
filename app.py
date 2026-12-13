@@ -1,6 +1,8 @@
 import os
 
-from flask import Flask, render_template, request, session, make_response
+from flask import (
+    Flask, render_template, request, session, make_response, url_for
+)
 import bd
 from compte import bp_compte
 from produits import bp_produits
@@ -89,6 +91,20 @@ def index():
         produits_aleatoires = bd.get_produits_aleatoires(curseur)
 
         encheres_futures = bd.get_enchere_future(curseur)
+
+    for vendeur in vendeurs:
+
+        nom_image = f"vendeur_{vendeur['id_utilisateur']}.png"
+
+        if os.path.exists(
+            os.path.join(app.config["CHEMIN_IMAGES"], nom_image)
+        ):
+            vendeur["src"] = app.config["ROUTE_IMAGES"] + nom_image
+        else:
+            vendeur["src"] = url_for(
+                "static",
+                filename="images/default_user.png"
+            )
 
     for produit in nouveaux_produits:
 
