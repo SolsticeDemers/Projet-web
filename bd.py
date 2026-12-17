@@ -1327,7 +1327,7 @@ def get_proposition_echanges(curseur, id_utilisateur):
             ON partenaire.id_utilisateur =  e.proprio
         WHERE 
             e.id_utilisateur = %(id_utilisateur)s
-    
+            AND e.approuver IS NULL
         ORDER BY e.id_echange DESC
     """, {
         "id_utilisateur": id_utilisateur
