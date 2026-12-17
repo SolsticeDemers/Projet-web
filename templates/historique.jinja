@@ -44,7 +44,6 @@
             <hr>
 
             {% for proposition in propositions %}
-            {% if proposition.approuver == None %}
             <div class="py-3 border-bottom">
 
                 <h4>Demande d'échange avec {{ proposition.nom_partenaire }}</h4>
@@ -96,10 +95,9 @@
 
                 </div>
             </div>
-            
             {% else %}
             <p>Vous n'avez aucune demande d'échange en attente.</p>
-            {% endif %}
+            
             {% endfor %}
 
         </div>
