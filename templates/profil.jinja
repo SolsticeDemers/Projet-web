@@ -8,7 +8,11 @@
 
         <div class="d-flex flex-column align-items-center">
 
-            <img src="{{ image_vendeur }}" alt="Image de profil de {{ utilisateur.nom }}" class="profil-avatar">
+            <img
+                src="{{ image_vendeur | e }}"
+                alt="Image de profil de {{ utilisateur.nom | e }}"
+                class="profil-avatar"
+            >
 
         </div>
 
@@ -16,21 +20,24 @@
         <div class="profil-informations">
 
             <h3>
-                {{ utilisateur.nom }}
+                {{ utilisateur.nom | e }}
             </h3>
 
-            <a href="{{ url_for('compte.modifier_profil') }}" class="lien-modifier-profil">
+            <a
+                href="{{ url_for('compte.modifier_profil') }}"
+                class="lien-modifier-profil"
+            >
                 Modifier mon profil
             </a>
 
             <p>
                 <strong>Nom d'utilisateur :</strong>
-                {{ utilisateur.nom }}
+                {{ utilisateur.nom | e }}
             </p>
 
             <p>
                 <strong>Courriel :</strong>
-                {{ utilisateur.courriel }}
+                {{ utilisateur.courriel | e }}
             </p>
 
         </div>
@@ -38,19 +45,31 @@
 
         <div class="actions profil-actions">
 
-            <a href="{{ url_for('notification.notification') }}" class="bouton-secondaire">
+            <a
+                href="{{ url_for('notification.notification') }}"
+                class="bouton-secondaire"
+            >
                 <span>Mes notifications</span>
             </a>
 
-            <a href="{{ url_for('produits.mes_encheres') }}" class="bouton-secondaire">
+            <a
+                href="{{ url_for('produits.mes_encheres') }}"
+                class="bouton-secondaire"
+            >
                 <span>Mes enchères misées</span>
             </a>
 
-            <a href="{{ url_for('produits.transactions') }}" class="bouton-secondaire">
+            <a
+                href="{{ url_for('produits.transactions') }}"
+                class="bouton-secondaire"
+            >
                 <span>Mes transactions</span>
             </a>
 
-            <a href="/produits/ajouter_produit" class="bouton-secondaire">
+            <a
+                href="/produits/ajouter_produit"
+                class="bouton-secondaire"
+            >
                 <span>Ajouter un produit</span>
             </a>
 
@@ -61,22 +80,21 @@
 </section>
 
 
-
 <section class="container my-4 page-profil">
 
     {% set mode_echange = request.cookies.get('mode_echange') == 'True' %}
 
     {% if mode_echange %}
 
-    <h2 class="titre-mes-produits">
-        Choisissez un produit à échanger
-    </h2>
+        <h2 class="titre-mes-produits">
+            Choisissez un produit à échanger
+        </h2>
 
     {% else %}
 
-    <h2 class="titre-mes-produits">
-        Mes produits
-    </h2>
+        <h2 class="titre-mes-produits">
+            Mes produits
+        </h2>
 
     {% endif %}
 
@@ -84,144 +102,120 @@
     <div class="liste-mes-produits">
 
         {% for produit in produits if not mode_echange or produit.nom_statut != "Vendu" %}
-        {% if not mode_echange %}
-        <div class="carte-produit carte-mon-produit">
 
-            <div class="image-produit">
+            <div class="carte-produit carte-mon-produit">
 
-                <a href="/produits/{{ produit.id_produit }}">
-
-                    <img src="{{ produit.src or url_for('static', filename='images/default.png') }}"
-                        alt="{{ produit.nom }}">
-
-                </a>
-
-                <span class="badge-statut badge-{{ produit.code_statut }}">
-                    {{ produit.nom_statut }}
-                </span>
-
-            </div>
-
-
-            <div class="contenu-produit">
-
-                <h3>
+                <div class="image-produit">
 
                     <a href="/produits/{{ produit.id_produit }}">
-                        {{ produit.nom }}
+
+                        <img
+                            src="{{ (produit.src or url_for('static', filename='images/default.png')) | e }}"
+                            alt="{{ produit.nom | e }}"
+                        >
+
                     </a>
 
-                </h3>
+                    <span class="badge-statut badge-{{ produit.code_statut | e }}">
+                        {{ produit.nom_statut | e }}
+                    </span>
 
-                <p>
-                    {{ produit.description }}
-                </p>
-
-                <p class="prix">
-                    {{ produit.prix }} $
-                </p>
-
-            </div>
-
-        </div>
-        {% else %}
-        <div class="carte-produit carte-mon-produit">
-
-            <div class="image-produit">
-
-                <a href="/produits/{{ produit.id_produit }}">
-
-                    <img src="{{ produit.src or url_for('static', filename='images/default.png') }}"
-                        alt="{{ produit.nom }}">
-
-                </a>
-
-                <span class="badge-statut badge-{{ produit.code_statut }}">
-                    {{ produit.nom_statut }}
-                </span>
-
-            </div>
+                </div>
 
 
-            <div class="contenu-produit">
+                <div class="contenu-produit">
 
-                <h3>
+                    <h3>
 
-                    <a href="/produits/{{ produit.id_produit }}">
-                        {{ produit.nom }}
-                    </a>
+                        <a href="/produits/{{ produit.id_produit }}">
+                            {{ produit.nom | e }}
+                        </a>
 
-                </h3>
+                    </h3>
 
-                <p>
-                    {{ produit.description }}
-                </p>
+                    <p>
+                        {{ produit.description | e }}
+                    </p>
 
-                <p class="prix">
-                    {{ produit.prix }} $
-                </p>
-            </div>
+                    <p class="prix">
+                        {{ produit.prix }} $
+                    </p>
 
-            <div class="actions">
+                </div>
 
-                {% if mode_echange %}
 
-                <a href="/notification/creer_echange/{{ produit.id_produit }}" class="btn-action-produit">
-                    Choisir
-                </a>
+                <div class="actions">
 
-                {% else %}
+                    {% if mode_echange %}
 
-                {% if produit.nom_statut != "Vendu" %}
+                        <a
+                            href="/notification/creer_echange/{{ produit.id_produit }}"
+                            class="btn-action-produit"
+                        >
+                            Choisir
+                        </a>
 
-                <a href="{{ url_for('produits.modifier_produit', id=produit.id_produit) }}" class="btn-modifier">
-                    Modifier
-                </a>
+                    {% else %}
 
-                {% endif %}
+                        {% if produit.nom_statut != "Vendu" %}
 
-                <form action="{{ url_for('produits.archiver_produit', id=produit.id_produit) }}" method="post">
+                            <a
+                                href="{{ url_for('produits.modifier_produit', id=produit.id_produit) }}"
+                                class="btn-modifier"
+                            >
+                                Modifier
+                            </a>
 
-                    {{ form_archiver.hidden_tag() }}
+                        {% endif %}
 
-                    <button type="submit" class="btn-supprimer">
-                        Supprimer
-                    </button>
 
-                </form>
+                        <form
+                            action="{{ url_for('produits.archiver_produit', id=produit.id_produit) }}"
+                            method="post"
+                        >
 
-                {% endif %}
+                            {{ form_archiver.hidden_tag() }}
+
+                            <button
+                                type="submit"
+                                class="btn-supprimer"
+                            >
+                                Supprimer
+                            </button>
+
+                        </form>
+
+                    {% endif %}
+
+                </div>
 
             </div>
 
-        </div>
 
+            {% if not loop.last %}
 
-        {% if not loop.last %}
+                <div class="separateur-produits-profil">
+                    <span></span>
+                </div>
 
-        <div class="separateur-produits-profil">
-            <span></span>
-        </div>
+            {% endif %}
 
-        {% endif %}
-        {% endif %}
-
-
-
-
-        {% if mode_echange %}
-
-        <p class="aucun-produit">
-            Vous n'avez aucun produit disponible pour un échange.
-        </p>
 
         {% else %}
 
-        <p class="aucun-produit">
-            Vous n'avez ajouté aucun produit.
-        </p>
+            {% if mode_echange %}
 
-        {% endif %}
+                <p class="aucun-produit">
+                    Vous n'avez aucun produit disponible pour un échange.
+                </p>
+
+            {% else %}
+
+                <p class="aucun-produit">
+                    Vous n'avez ajouté aucun produit.
+                </p>
+
+            {% endif %}
 
         {% endfor %}
 
@@ -230,13 +224,16 @@
 
     {% if mode_echange %}
 
-    <div class="actions mt-4 justify-content-center">
+        <div class="actions mt-4 justify-content-center">
 
-        <a href="{{ url_for('index') }}" class="btn-vintage-secondaire">
-            Annuler l'échange
-        </a>
+            <a
+                href="{{ url_for('index') }}"
+                class="btn-vintage-secondaire"
+            >
+                Annuler l'échange
+            </a>
 
-    </div>
+        </div>
 
     {% endif %}
 
