@@ -443,7 +443,7 @@ def get_enchere_future(curseur):
     return curseur.fetchall()
 
 
-def ajouter_produit(curseur, id_vendeur, nom, description, prix, id_statut):
+def ajouter_produit(curseur, id_vendeur, nom, description, prix, id_statut, date_fin=None):
     """Ajouter un produit dans la bd"""
 
     curseur.execute("""
@@ -453,7 +453,8 @@ def ajouter_produit(curseur, id_vendeur, nom, description, prix, id_statut):
             description,
             prix,
             id_statut,
-            date
+            date,
+            date_fin
         )
         VALUES (
             %(id_vendeur)s,
@@ -461,14 +462,16 @@ def ajouter_produit(curseur, id_vendeur, nom, description, prix, id_statut):
             %(description)s,
             %(prix)s,
             %(id_statut)s,
-            CURDATE()
+            CURDATE(),
+            %(date_fin)s
         )
     """, {
         "id_vendeur": id_vendeur,
         "nom": nom,
         "description": description,
         "prix": prix,
-        "id_statut": id_statut
+        "id_statut": id_statut,
+        "date_fin": date_fin
     })
 
     return curseur.lastrowid
@@ -648,7 +651,7 @@ def get_nb_articles_panier(curseur, id_acheteur):
     return curseur.fetchone()["nb"]
 
 
-def modifier_produit(curseur, id_produit, nom, description, prix, id_statut):
+def modifier_produit(curseur, id_produit, nom, description, prix, id_statut, date_fin=None):
     """Modifier un produit dans la bd"""
 
     curseur.execute("""
@@ -656,14 +659,16 @@ def modifier_produit(curseur, id_produit, nom, description, prix, id_statut):
         SET nom = %(nom)s,
             description = %(description)s,
             prix = %(prix)s,
-            id_statut = %(id_statut)s
+            id_statut = %(id_statut)s,
+            date_fin = %(date_fin)s
         WHERE id_produit = %(id_produit)s
     """, {
         "id_produit": id_produit,
         "nom": nom,
         "description": description,
         "prix": prix,
-        "id_statut": id_statut
+        "id_statut": id_statut,
+        "date_fin": date_fin
     })
 
 
@@ -1288,7 +1293,7 @@ def get_historique_echanges(curseur, id_utilisateur):
                 WHEN e.id_utilisateur = %(id_utilisateur)s THEN e.proprio
                 ELSE e.id_utilisateur
             END
-        WHERE e.approuver = 1
+        WHERE (e.approuver = 1)
         AND (
             e.id_utilisateur = %(id_utilisateur)s
             OR e.proprio = %(id_utilisateur)s
@@ -1300,6 +1305,35 @@ def get_historique_echanges(curseur, id_utilisateur):
 
     return curseur.fetchall()
 
+def get_proposition_echanges(curseur, id_utilisateur):
+    """Retourne l'historique des échanges"""
+
+    curseur.execute("""
+        SELECT
+            e.id_echange,
+            e.id_utilisateur AS id_offrant,
+            e.produit AS id_produit_demande,
+            d.nom AS nom_produit_demande,
+            e.produit_offert AS id_produit_offert,
+            offert.nom AS nom_produit_offert,
+            partenaire.nom AS nom_partenaire,
+            e.approuver
+        FROM echange e
+        JOIN produit d
+            ON d.id_produit = e.produit
+        LEFT JOIN produit offert
+            ON offert.id_produit = e.produit_offert
+        JOIN utilisateur partenaire
+            ON partenaire.id_utilisateur =  e.proprio
+        WHERE 
+            e.id_utilisateur = %(id_utilisateur)s
+            AND e.approuver IS NULL
+        ORDER BY e.id_echange DESC
+    """, {
+        "id_utilisateur": id_utilisateur
+    })
+
+    return curseur.fetchall()
 
 def update_produit_echange(curseur, id, id_utilisateur):
 

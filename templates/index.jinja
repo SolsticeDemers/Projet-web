@@ -748,7 +748,7 @@
                     <a href="{{ url_for('compte.profil_public', id_utilisateur=vendeur.id_utilisateur) }}">
 
                         <img
-                            src="{{ url_for('static', filename='images/utiles/vendeur_' ~ vendeur.id_utilisateur ~ '.png') }}"
+                            src="{{ vendeur.src }}"
                             alt="{{ vendeur.nom }}"
                         >
 

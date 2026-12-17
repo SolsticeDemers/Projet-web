@@ -140,6 +140,12 @@
 
     <main>
 
+        {% for message in get_flashed_messages() %}
+            <div class="alert alert-danger text-center m-3" role="alert">
+                {{ message }}
+            </div>
+        {% endfor %}
+
         {% block contenu %}
 
         {% endblock %}
