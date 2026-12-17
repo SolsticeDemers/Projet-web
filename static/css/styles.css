@@ -15154,4 +15154,39 @@ main {
   .pagination-contenu {
     gap: 15px;
   }
+}
+.page-utilisateurs .vendeurs-populaires {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 40px;
+  width: 100%;
+  margin: 40px auto;
+}
+.page-utilisateurs .vendeur-card {
+  flex: 0 1 170px;
+  min-width: 0;
+  text-align: center;
+}
+.page-utilisateurs .vendeur-card img {
+  width: 150px;
+  height: 150px;
+  -o-object-fit: cover;
+     object-fit: cover;
+  border-radius: 50%;
+}
+.page-utilisateurs .nom-vendeur {
+  overflow-wrap: anywhere;
+}
+@media (max-width: 576px) {
+  .page-utilisateurs .vendeurs-populaires {
+    gap: 25px;
+  }
+  .page-utilisateurs .vendeur-card {
+    flex-basis: 120px;
+  }
+  .page-utilisateurs .vendeur-card img {
+    width: 100px;
+    height: 100px;
+  }
 }/*# sourceMappingURL=styles.css.map */

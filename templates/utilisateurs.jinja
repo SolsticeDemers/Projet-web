@@ -18,12 +18,12 @@
                 >
 
                     <img
-                        src="{{ vendeur.src }}"
-                        alt="{{ vendeur.nom }}"
+                        src="{{ vendeur.src | e }}"
+                        alt="{{ vendeur.nom | e }}"
                     >
 
                     <span class="nom-vendeur">
-                        {{ vendeur.nom }}
+                        {{ vendeur.nom | e }}
                     </span>
 
                 </a>
@@ -42,10 +42,7 @@
 
         <div class="voir-utilisateurs">
 
-            <a
-                href="{{ url_for('index') }}"
-                class="bouton-utilisateurs"
-            >
+            <a href="/" class="bouton-utilisateurs">
                 Retour à l'accueil
             </a>
 
